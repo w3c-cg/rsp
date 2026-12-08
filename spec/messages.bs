@@ -154,7 +154,7 @@ ex:Observation2
 
 Issue: Can we provide an example of an RDF Message Log that does not use any of the formats that we define in the next section, to illustrate the concept of an RDF Message Log without relying on the syntax of a specific format?
 
-Note: A producer may want to indicate that a certain property is used to indicate the timestamp of when the message was created. This can be done, for example, using `ldes:timestampPath` from [Linked Data Event Streams](https://w3id.org/ldes/specification). Alternatively, when vocabularies such as Activity Streams, SSN/SOSA, or PROV-O are used, one can just assume the respective properties `as:published`, `sosa:resultTime`, or `prov:generatedAtTime` are going to be used for this purpose. [[#rdf-message-stream-profiles]] define how to find the timestamp property in a given RDF Message, its syntax, and its semantics.
+Note: A consumer, such as an RSP-QL engine, may need a timestamp for each [=RDF Message=], for example to assign it to a window. Which timestamp to use, where to find it in a message, its syntax, and its semantics are defined by an [=RDF Message Stream Profile=] (see [[#rdf-message-stream-profiles]]). For example, [Linked Data Event Streams](https://w3id.org/ldes/specification) lets a producer indicate the timestamp property using `ldes:timestampPath`.
 
 Blank node identifiers in RDF Message Streams and RDF Message Logs are scoped to the message they occur in. This allows for processing very long streams without having to worry about blank node identifier collisions or memory exhaustion. In case messages need to be linked together, it is recommended to use IRIs or skolemization.
 
@@ -251,16 +251,24 @@ Accept: application/trig; version=1.1-messages
 
 ## RDF Message Stream Profiles ## {#rdf-message-stream-profiles}
 
-An <dfn>RDF Message Stream Profile</dfn> is a specification of how consumers and producers should interact with a particular subset of [=RDF Message Streams=]. A profile may define, for example, the expected semantics of the messages in the stream, shape of the contents (e.g., using SHACL), the ordering of messages, and the manner in which timestamps are provided in the messages.
+An <dfn>RDF Message Stream Profile</dfn> is a published specification that indicates how the [=RDF Messages=] in an [=RDF Message Stream=] are to be interpreted for a certain use case. An [=RDF Message Stream=] can indicate one or more [=RDF Message Stream Profiles=] it adheres to, so that an [=RDF Message Stream Consumer=] knows how to interpret its messages.
 
-Note: We intentionally keep this definition open, so that it fits existing efforts (e.g., Activity Streams or Linked Data Event Streams) and allows for future profiles to be defined flexibly.
+An [=RDF Message Stream Profile=] can, for example, define:
+
+ * how to disambiguate the member of the stream from context information within a message, such as metadata about the stream, provenance, or descriptions of related entities;
+ * how to find the IRI of the subject that a member of the stream describes;
+ * how to find a timestamp for a message, for example to be used by an RSP-QL engine;
+ * how members relate to versions of those subjects;
+ * how messages are grouped into transactions;
+ * which retention policies apply to the stream;
+ * whether messages are to be interpreted together, overruling the default described in [[#scope]].
 
 <div class="example">
-Activity Streams [[!activitystreams-core]] is an RDF Message Stream Profile. It defines: the shape of messages in the stream (a specific vocabulary), the semantics of the messages, ordering, and a specific syntax for timestamps.
+[Linked Data Event Streams](https://w3id.org/ldes/specification) (LDES) is an RDF Message Stream Profile. It defines how to describe the stream and its members, and allows a producer to indicate, among others, the property of a member that contains its timestamp (`ldes:timestampPath`), the property that links a member to the subject it is a version of (`ldes:versionOfPath`), and the retention policies that apply to the stream.
 </div>
 
 <div class="example">
-[Linked Data Event Streams](https://w3id.org/ldes/specification) is an RDF Message Stream Profile. It defines a generic method of sharing metadata about the stream, including: the shape of messages in the stream (SHACL), timestamp property, ordering, and retention policies.
+[RDF Time Series Snippets](https://w3id.org/tss) (RDF-TSS) can be used as an RDF Message Stream Profile for streams in which each message contains a snippet of a time series. It defines how to interpret the data points and their timestamps that are compactly encoded within a message.
 </div>
 
 
