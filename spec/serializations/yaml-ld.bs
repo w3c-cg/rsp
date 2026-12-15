@@ -1,0 +1,64 @@
+<pre class='metadata'>
+Title: RDF Message Logs in YAML-LD
+Shortname: RDF-M-YAML-LD
+Level: 1
+Status: LD
+Default Biblio Status: snapshot
+Markup Shorthands: markdown yes
+URL: https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld
+Editor: Pieter Colpaert, IMEC https://knows.idlab.ugent.be, https://pietercolpaert.be
+Editor: Piotr Sowiński, NeverBlink https://www.neverblink.eu/, https://ostrzyciel.eu/
+Repository: https://github.com/w3c-cg/rsp
+Abstract: Serializing RDF Message Logs in YAML-LD.
+</pre>
+
+<pre class=anchors>
+urlPrefix: https://w3c-cg.github.io/rsp/spec/messages; spec: RDF-M; type: dfn
+    text: RDF Message; url: #rdf-message
+    text: RDF Message Stream; url: #rdf-message-stream
+    text: RDF Message Log; url: #rdf-message-log
+    text: RDF Message Stream Producer; url: #rdf-message-stream-producer
+    text: RDF Message Stream Consumer; url: #rdf-message-stream-consumer
+</pre>
+
+<pre class=biblio>
+{
+  "RDF-M": {
+    "title": "RDF Messages",
+    "href": "https://w3c-cg.github.io/rsp/spec/messages",
+    "status": "Draft Community Group Report",
+    "publisher": "W3C RDF Stream Processing Community Group"
+  }
+}
+</pre>
+
+# Introduction # {#introduction}
+
+This specification defines how to serialize and parse [=RDF Message Logs=], as defined in RDF Messages [[!RDF-M]], in YAML-LD.
+
+# Format # {#format}
+
+Issue: Tracked as <w3c-cg/rsp#4>. The format proposed here is incompatible with the [YAML-LD Final Community Group Report](https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/), which proposes to instead transform YAML streams into a top-level array in a JSON-LD document. The discussion on this topic is still on-going and must be resolved in collaboration with the newly-rechartered JSON-LD WG.
+
+The [[!YAML]] format includes built-in support for *YAML streams*, where multiple YAML documents are concatenated together, with each document being separated typically by a line containing three dashes (`---`). We propose to use that mechanism to serialize [=RDF Message Logs=], where each YAML document corresponds to an [=RDF Message=].
+
+This is made discoverable with a new content-type: `Content-Type: application/rdfm+yaml`
+
+Issue: Is this the correct content type?
+
+<figure>
+<div class="example" highlight="yaml">
+```yaml
+"@context": https://schema.org/
+"@type": Product
+name: Hairdryer DRY 2000
+color: red
+---
+"@context": https://schema.org/
+"@type": Product
+name: 27-inch 4K Monitor 2700P
+color: black
+```
+</div>
+<figcaption>Example of an [=RDF Message Log=] in the YAML-LD serialization format.</figcaption>
+</figure>

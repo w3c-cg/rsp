@@ -1,0 +1,578 @@
+<pre class='metadata'>
+Title: RDF Messages Primer
+Shortname: RDF-M-primer
+Level: 1
+Status: LD
+Default Biblio Status: snapshot
+Markup Shorthands: markdown yes
+Boilerplate: conformance no
+URL: https://w3c-cg.github.io/rsp/spec/primer
+Editor: Pieter Colpaert, IMEC https://knows.idlab.ugent.be, https://pietercolpaert.be
+Editor: Piotr Sowiński, NeverBlink https://www.neverblink.eu/, https://ostrzyciel.eu/
+Repository: https://github.com/w3c-cg/rsp
+Abstract: An informative introduction to RDF Messages, RDF Message Streams, RDF Message Logs, and RDF Message Stream Profiles, with diagrams, examples, and use cases.
+</pre>
+
+<pre class=anchors>
+urlPrefix: https://w3c-cg.github.io/rsp/spec/messages; spec: RDF-M; type: dfn
+    text: RDF Message; url: #rdf-message
+    text: RDF Message Stream; url: #rdf-message-stream
+    text: RDF Message Log; url: #rdf-message-log
+    text: RDF Message Stream Producer; url: #rdf-message-stream-producer
+    text: RDF Message Stream Consumer; url: #rdf-message-stream-consumer
+    text: RDF Message Stream Profile; url: #rdf-message-stream-profile
+</pre>
+
+# Introduction # {#introduction}
+
+*This section is non-normative.*
+
+Many applications exchange RDF data not as one big graph, but as a sequence of small, self-contained pieces: a sensor publishes an observation every minute, a social application emits an activity whenever someone likes a post, a query engine returns one result after another. The RDF Messages specifications give these pieces a name, an [=RDF Message=], and define how to stream them and how to write them to a file without losing the boundaries between them.
+
+This primer introduces the concepts informally, with diagrams and examples. The normative definitions are in [RDF Messages](messages) [[RDF-M]], which extends RDF 1.2 Concepts [[rdf12-concepts]]. The concrete syntaxes are defined in separate specifications per serialization, listed in [[#serializations]].
+
+In this document, we are discussing *message-level* streaming, where streams are sequences of discrete messages – each message may contain multiple RDF triples or quads. This is in contrast to *triple-* or *quad-level* streaming of RDF data, where streams are sequences of individual RDF triples or quads. For quad-level streaming, please refer to, for example: [[!n-quads]], [[!n-triples]], and [[!json-ld11-streaming]].
+
+Note: Quad-level streaming is complementary to message-level streaming, and both can be used together. This is the case, for example, in the [Jelly](https://w3id.org/jelly/) serialization format, as well as some of the formats proposed in [[#serializations]].
+
+# RDF Messages # {#rdf-messages}
+
+An [=RDF Message=] is an RDF Dataset that is meant to be interpreted atomically, as a single communicative act. Structurally, it is just an RDF Dataset; what makes it a message is how it is interpreted. A message can also be empty.
+
+<figure>
+<div class="example" highlight="turtle">
+```turtle
+PREFIX as: <https://www.w3.org/ns/activitystreams#>
+PREFIX ex: <https://example.org/>
+
+ex:like-1 a as:Like ;
+  as:object ex:blogpost-1 ;
+  as:actor <https://pietercolpaert.be/#me> .
+```
+</div>
+<figcaption>Example of a social RDF Message using the [[!activitystreams-vocabulary]] vocabulary.</figcaption>
+</figure>
+
+<figure>
+<div class="example" highlight="turtle">
+```turtle
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX ex: <https://example.org/>
+
+ex:obs1 a sosa:Observation ;
+    sosa:observedProperty ex:TemperatureAccuracy ;
+    sosa:isObservedBy ex:IBS-TH2-Plus-T-687343;
+    sosa:hasResult [ 
+            qudt:value 0.5 ;
+            qudt:hasUnit unit:DEG_C ;
+    ] .
+```
+</div>
+<figcaption>Example of an IoT measurement RDF Message using the [[!vocab-ssn]] vocabulary.</figcaption>
+</figure>
+
+Note: There is no mechanism for referring to an RDF Message itself (for example, with an IRI). You can instead refer to resources defined within the message, such as to `ex:like-1` or `ex:obs1` in the examples above.
+
+# RDF Message Streams # {#rdf-message-streams}
+
+An [=RDF Message Stream=] is an ordered, potentially unbounded sequence of [=RDF Messages=], made available by an [=RDF Message Stream Producer=] to an [=RDF Message Stream Consumer=].
+
+<figure id="fig-stream">
+<svg viewBox="0 0 720 180" width="720" role="img" aria-labelledby="fig-stream-title" font-family="sans-serif" font-size="13" style="max-width: 100%; height: auto">
+<title id="fig-stream-title">A producer sends an ordered sequence of RDF Messages, one of them empty, to a consumer.</title>
+<defs>
+<marker id="fig-stream-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<g id="fig-stream-graph" fill="currentColor" stroke="currentColor" stroke-width="1.5"><line x1="15" y1="15" x2="55" y2="12"/><line x1="15" y1="15" x2="35" y2="40"/><circle cx="15" cy="15" r="5"/><circle cx="55" cy="12" r="5"/><circle cx="35" cy="40" r="5"/></g>
+</defs>
+<g fill="currentColor" text-anchor="middle">
+<rect x="10" y="45" width="120" height="70" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="70" y="85" font-weight="bold">Producer</text>
+<rect x="590" y="45" width="120" height="70" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="650" y="85" font-weight="bold">Consumer</text>
+<text x="160" y="85" font-size="20">…</text>
+<text x="372" y="30">Each RDF Message is an RDF Dataset</text>
+<rect x="190" y="50" width="80" height="60" rx="6" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<use href="#fig-stream-graph" x="200" y="55"/>
+<text x="230" y="130" font-size="12">message 4</text>
+<rect x="285" y="50" width="80" height="60" rx="6" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<use href="#fig-stream-graph" x="295" y="55"/>
+<text x="325" y="130" font-size="12">message 3</text>
+<rect x="380" y="50" width="80" height="60" rx="6" fill="#3b82f6" fill-opacity="0.05" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="420" y="85" font-size="12" fill-opacity="0.7">empty</text>
+<text x="420" y="130" font-size="12">message 2</text>
+<rect x="475" y="50" width="80" height="60" rx="6" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<use href="#fig-stream-graph" x="485" y="55"/>
+<text x="515" y="130" font-size="12">message 1</text>
+<line x1="135" y1="148" x2="585" y2="148" stroke="currentColor" stroke-width="1.5" marker-end="url(#fig-stream-arrow)"/>
+<text x="360" y="172">RDF Message Stream: ordered, potentially unbounded</text>
+</g>
+</svg>
+<figcaption>An [=RDF Message Stream Producer=] sends [=RDF Messages=] to an [=RDF Message Stream Consumer=]. Message 1 was sent first. Messages can be empty, and the stream may never end.</figcaption>
+</figure>
+
+By default, the messages in a stream are separate "worlds": what is asserted in one message is not asserted in the others. If one message says that a cat is running and the next one says that it is sleeping, there is no contradiction. An [=RDF Message Stream Profile=] can overrule this default (see [[#profiles]] and [scope of RDF Messages](messages#scope) in [[RDF-M]]).
+
+Blank nodes are scoped to the message they occur in, so the same blank node label in two messages refers to two different blank nodes. To link messages together, use IRIs.
+
+## Producers and consumers ## {#producers-consumers}
+
+The protocol that carries the stream is not defined by the RDF Messages specifications. It can be, for example, [[WebSockets]], [[LDN]], [[EventSource]], [Linked Data Event Streams](https://w3id.org/ldes/specification), [Jelly gRPC](https://w3id.org/jelly/), [MQTT](https://mqtt.org/), or a programming language-specific stream interface. An [=RDF Message Stream=] only describes one specific "instance" of a stream, as observed by one consumer. This leaves protocols free to handle ordering, delivery guarantees, and flow control in their own way, as the examples below show.
+
+<div class="example">
+An HTTP server exposes a file at `https://example.org/stream`. This file contains an [=RDF Message Log=] serialization of an [=RDF Message Stream=]. A client can consume the stream by sending an HTTP GET request to that URL, and parsing the response as an [=RDF Message Stream=].
+
+In this example, the server is the **stream producer**, and the client is the **stream consumer**. The stream protocol is HTTP. The RDF Message Stream only exists over the course of the HTTP request.
+</div>
+
+<div class="example">
+An MQTT broker ([[mqtt-5]]) hosts a topic `iot/temperature` to which RDF Messages are published by an IoT thermometer. Multiple clients, at different points in time, subscribe to that topic to consume the RDF Messages being published. Because of the used Quality-of-Service settings (QoS 0), some messages maybe be lost or reordered, resulting in different clients seeing different subsets of the messages published on the topic.
+
+In this example:
+
+- The IoT thermometer is a **stream producer** that produces an [=RDF Message Stream=] by publishing RDF Messages to the MQTT broker, which acts as the **stream consumer**.
+- For each individual client, the MQTT broker is a **stream producer** that produces an [=RDF Message Stream=] by sending RDF Messages to the client, which acts as the **stream consumer**.
+
+For example, for 5 clients subscribing to the topic, there would be 6 different [=RDF Message Streams=]: one from the IoT thermometer to the MQTT broker, and one from the MQTT broker to each of the 5 clients. Each of these streams may have different messages in them and have a different order, due to the Quality-of-Service settings and the clients subscribing to the stream at different points in time.
+
+Note that here we are discussing the RDF Message Stream from the perspective of the consumers. If some messages are lost between the producer and the consumer, then the two parties observe effectively two different streams.
+</div>
+
+<figure id="fig-mqtt">
+<svg viewBox="0 0 720 250" width="720" role="img" aria-labelledby="fig-mqtt-title" font-family="sans-serif" font-size="13" style="max-width: 100%; height: auto">
+<title id="fig-mqtt-title">An IoT thermometer publishes four messages to an MQTT broker. Three clients receive different streams: all four messages, only the last two, or three messages in a different order.</title>
+<defs>
+<marker id="fig-mqtt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+<g fill="currentColor" text-anchor="middle">
+<rect x="10" y="95" width="130" height="60" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="75" y="121" font-weight="bold">IoT thermometer</text>
+<text x="75" y="140" font-size="11">producer</text>
+<rect x="280" y="95" width="140" height="60" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="350" y="121" font-weight="bold">MQTT broker</text>
+<text x="350" y="140" font-size="11">consumer and producer</text>
+<rect x="580" y="20" width="130" height="50" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="645" y="42" font-weight="bold">Client A</text>
+<text x="645" y="59" font-size="11">consumer</text>
+<rect x="580" y="100" width="130" height="50" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="645" y="122" font-weight="bold">Client B</text>
+<text x="645" y="139" font-size="11">consumer, joined later</text>
+<rect x="580" y="180" width="130" height="50" rx="8" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="645" y="202" font-weight="bold">Client C</text>
+<text x="645" y="219" font-size="11">consumer, QoS 0</text>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<line x1="140" y1="125" x2="276" y2="125" marker-end="url(#fig-mqtt-arrow)"/>
+<polyline points="420,125 460,45 576,45" marker-end="url(#fig-mqtt-arrow)"/>
+<line x1="420" y1="125" x2="576" y2="125" marker-end="url(#fig-mqtt-arrow)"/>
+<polyline points="420,125 460,205 576,205" marker-end="url(#fig-mqtt-arrow)"/>
+</g>
+<g font-size="10" stroke-width="1">
+<rect x="160" y="103" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="168" y="115">1</text>
+<rect x="180" y="103" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="188" y="115">2</text>
+<rect x="200" y="103" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="208" y="115">3</text>
+<rect x="220" y="103" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="228" y="115">4</text>
+<rect x="475" y="23" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="483" y="35">1</text>
+<rect x="495" y="23" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="503" y="35">2</text>
+<rect x="515" y="23" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="523" y="35">3</text>
+<rect x="535" y="23" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="543" y="35">4</text>
+<rect x="515" y="103" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="523" y="115">3</text>
+<rect x="535" y="103" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="543" y="115">4</text>
+<rect x="495" y="183" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="503" y="195">1</text>
+<rect x="515" y="183" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="523" y="195">3</text>
+<rect x="535" y="183" width="16" height="16" rx="2" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/><text x="543" y="195">2</text>
+</g>
+<g font-size="11">
+<text x="208" y="143">stream 1</text>
+<text x="513" y="62">stream 2</text>
+<text x="513" y="142">stream 3</text>
+<text x="513" y="222">stream 4</text>
+</g>
+</g>
+</svg>
+<figcaption>The MQTT example above with three clients. There are four [=RDF Message Streams=]: one from the thermometer to the broker, and one from the broker to each client. Client B subscribed after messages 1 and 2 were published. Client C, using QoS 0, lost message 4 and received messages 2 and 3 out of order.</figcaption>
+</figure>
+
+# RDF Message Logs # {#rdf-message-logs}
+
+An [=RDF Message Log=] is a static representation of an [=RDF Message Stream=], for example a file, that can be used for archiving, sharing, and processing the messages at a later point in time. Writing a stream to a log and reading it back yields the same messages, in the same order, including empty ones.
+
+<figure id="fig-log">
+<svg viewBox="0 0 720 195" width="720" role="img" aria-labelledby="fig-log-title" font-family="sans-serif" font-size="13" style="max-width: 100%; height: auto">
+<title id="fig-log-title">A stream of three messages, the second one empty, is serialized into an RDF Message Log with MESSAGE delimiters, and parsed back into the same three messages.</title>
+<defs>
+<marker id="fig-log-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<g id="fig-log-graph" fill="currentColor" stroke="currentColor" stroke-width="2"><line x1="15" y1="15" x2="55" y2="12"/><line x1="15" y1="15" x2="35" y2="40"/><circle cx="15" cy="15" r="6"/><circle cx="55" cy="12" r="6"/><circle cx="35" cy="40" r="6"/></g>
+<g id="fig-log-stream">
+<rect x="0" y="0" width="44" height="40" rx="5" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<use href="#fig-log-graph" transform="translate(6,6) scale(0.55)"/>
+<rect x="52" y="0" width="44" height="40" rx="5" fill="#3b82f6" fill-opacity="0.05" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="104" y="0" width="44" height="40" rx="5" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/>
+<use href="#fig-log-graph" transform="translate(110,6) scale(0.55)"/>
+</g>
+</defs>
+<g fill="currentColor" text-anchor="middle">
+<use href="#fig-log-stream" x="10" y="70"/>
+<text x="84" y="130">RDF Message Stream</text>
+<line x1="165" y1="90" x2="245" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#fig-log-arrow)"/>
+<text x="205" y="80">serialize</text>
+<path d="M255,15 H445 L465,35 V160 H255 Z M445,15 V35 H465" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+<g font-family="monospace" font-size="11" text-anchor="start">
+<text x="265" y="47">VERSION "1.2-messages"</text>
+<text x="265" y="65">PREFIX ex: &lt;http://ex.org/&gt;</text>
+<text x="265" y="83">ex:s1 ex:p ex:o1 .</text>
+<text x="265" y="101" fill="#3b82f6" font-weight="bold">MESSAGE</text>
+<text x="265" y="119" fill="#3b82f6" font-weight="bold">MESSAGE</text>
+<text x="265" y="137">ex:s3 ex:p ex:o3 .</text>
+</g>
+<text x="360" y="182">RDF Message Log</text>
+<line x1="475" y1="90" x2="555" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#fig-log-arrow)"/>
+<text x="515" y="80">parse</text>
+<use href="#fig-log-stream" x="562" y="70"/>
+<text x="636" y="130">RDF Message Stream</text>
+</g>
+</svg>
+<figcaption>Serializing an [=RDF Message Stream=] of three messages, the second one empty, into a Turtle [=RDF Message Log=], and parsing it back into the same stream. The `MESSAGE` delimiters keep the message boundaries.</figcaption>
+</figure>
+
+<figure>
+<div class="example" highlight="turtle">
+```turtle
+# a message defining the context
+ex:Stream1 a ex:Dataset;
+    rdfs:comment "A log of messages that appeared on a stream" .
+MESSAGE # a next message is an observation in the stream
+ex:Observation1
+    a sosa:Observation ;
+    sosa:resultTime "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    sosa:hasSimpleResult "..." .
+MESSAGE # an empty message
+MESSAGE # another observation
+ex:Observation2
+    a sosa:Observation ;
+    sosa:resultTime "2026-01-01T00:10:00Z"^^xsd:dateTime ;
+    sosa:hasSimpleResult "..." .	
+```
+</div>
+<figcaption>Example of an [=RDF Message Log=] publishing the [=RDF Messages=] that appeared in a stream so far.</figcaption>
+</figure>
+
+Issue: Can we provide an example of an RDF Message Log that does not use any of the formats that we define in the next section, to illustrate the concept of an RDF Message Log without relying on the syntax of a specific format?
+
+## Serializations ## {#serializations}
+
+Each RDF serialization needs a way to mark where one message ends and the next begins. The following specifications define this for existing serializations:
+
+<table class=simple>
+  <thead>
+    <tr><th>Serialization</th><th>Message boundaries</th><th>Specification</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>N-Triples, N-Quads, Turtle, TriG</td><td>A `MESSAGE` (or `@message .`) directive, in a document with a `-messages` version label</td><td>[RDF Message Logs in N-Triples, N-Quads, Turtle, and TriG](serializations/turtle)</td></tr>
+    <tr><td>NDJSON-LD</td><td>One JSON object per line</td><td>[RDF Message Logs in NDJSON-LD](serializations/ndjson-ld)</td></tr>
+    <tr><td>YAML-LD</td><td>One YAML document (separated by `---`) per message</td><td>[RDF Message Logs in YAML-LD](serializations/yaml-ld)</td></tr>
+    <tr><td>RDF/XML</td><td>One `<rdf:RDF>` element per message, inside an `<rdfm:MessageLog>` element</td><td>[RDF Message Logs in RDF/XML](serializations/rdf-xml)</td></tr>
+    <tr><td>Jelly-RDF</td><td>[Message boundary delimiters](https://w3id.org/jelly/1.2.x/specification/serialization/#message-boundaries) in Jelly-RDF 1.2; one stream frame per message in earlier versions</td><td>[Jelly-RDF](https://w3id.org/jelly/) (external)</td></tr>
+  </tbody>
+</table>
+
+These serializations can be used by any [=RDF Message Stream Profile=], but a profile may also define its own serialization or exchange its messages in another way (see [[#profiles]]).
+
+# RDF Message Stream Profiles # {#profiles}
+
+The RDF Messages specifications deliberately say little about what a message means. An [=RDF Message Stream Profile=] is a published specification that fills in these details for a certain use case: for example, which part of a message is the actual member of the stream and which part is context, what the timestamp of a message is, or whether messages are to be interpreted together.
+
+A consumer, such as an RSP-QL engine, may for example need a timestamp for each [=RDF Message=] to assign it to a window. Which timestamp to use, where to find it in a message, its syntax, and its semantics are defined by the profile. For example, [Linked Data Event Streams](https://w3id.org/ldes/specification) lets a producer indicate the timestamp property using `ldes:timestampPath`.
+
+A profile can build on the [serializations](#serializations) of [=RDF Message Logs=], so that its streams can be archived, shared, and replayed with existing RDF tooling. A profile is however not bound to them. It may introduce its own serialization for its messages, as RDF Time Series Sources does for large volumes of data points (see [[#rdf-tss]] and [external data files](https://w3id.org/tss/specification#data-files) in RDF-TSS). It may also rely on push-based mechanisms, such as a message broker or a WebSocket connection (see [[#stream-discovery-examples]]), that deliver one message at a time and never need a serialization of the log as a whole.
+
+## Known RDF Message Stream Profiles ## {#known-profiles}
+
+The following specifications define [=RDF Message Stream Profiles=] that build on RDF Messages.
+
+### Linked Data Event Streams (LDES) ### {#ldes}
+
+[Linked Data Event Streams](https://w3id.org/ldes/specification) (LDES) is an [=RDF Message Stream Profile=] for publishing collections of immutable members, such as versions of entities or observations, so that consumers can replicate the collection and stay in sync with it. LDES defines how to describe the stream and its members, and allows a producer to indicate, among others, the property of a member that contains its timestamp (`ldes:timestampPath`), the property that links a member to the subject it is a version of (`ldes:versionOfPath`), and the retention policies that apply to the stream.
+
+Note: LDES 2.0 is currently being prepared, and will be published at the same address. A [timeline can be found on their website](https://ldes.tech/2026/12/07/ldes-2-0-call-for-issues.html).
+
+### RDF Time Series Sources (RDF-TSS) ### {#rdf-tss}
+
+[RDF Time Series Sources](https://w3id.org/tss/specification) (RDF-TSS) is an [=RDF Message Stream Profile=] for time series data, developed in this Community Group. Its terms are in the [`tss:` vocabulary](https://w3id.org/tss#). A stream that follows it carries messages that describe a time series source, messages with new rows of data points, and a message that marks the end of the series. RDF-TSS defines how to interpret the data points and their timestamps within these messages.
+
+Next to carrying data points in RDF, RDF-TSS has its own specialized serializations for large volumes of data points, reusing existing tabular formats: [Apache Arrow](https://arrow.apache.org/), [Apache Parquet](https://parquet.apache.org/), and CSV. The RDF Messages then describe the time series and point to these data files. A growing source can be followed by fetching only its new rows with HTTP Range requests ([following a growing source](https://w3id.org/tss/specification#following)), and each source can be expanded into an [=RDF Message Stream=] of row messages ([the RDF-TSS message stream profile](https://w3id.org/tss/specification#message-profile)).
+
+Issue: Other RDF Message Stream Profiles can be listed here. Please [open an issue](https://github.com/w3c-cg/rsp/issues/new) to propose one.
+
+# Discovering and carrying RDF Message Streams # {#stream-discovery-examples}
+
+These examples illustrate ways for producers and consumers to agree on an RDF serialization and message boundaries. The headers, subprotocol names, and mappings shown here are illustrative conventions, rather than requirements of the RDF Messages specifications. Other protocols and arrangements can also carry [=RDF Message Streams=]. In each example, messages are interpreted independently as described in [scope of RDF Messages](messages#scope) in [[RDF-M]].
+
+## Channel metadata: Server-Sent Events ## {#sse-live-streams}
+
+<div class="example">
+
+A producer exposes a Server-Sent Events stream ([[EventSource]]) with the protocol's `text/event-stream` media type. In this example, a custom `RDF-Message-Content-Type` response header tells the consumer that event payloads use JSON-LD, and each event carries one [=RDF Message=]. This separates the channel's media type from the RDF serialization of its payloads.
+
+```http
+Content-Type: text/event-stream
+Cache-Control: no-cache
+RDF-Message-Content-Type: application/ld+json
+```
+
+```text
+event: rdf-message
+data: {"@id":"https://example.org/s1","https://example.org/p":"value"}
+```
+
+Other text-based RDF serializations, such as Turtle, TriG, N-Triples, or N-Quads, could be carried in the event's `data` fields using the same approach. Binary payloads would need an additional encoding suitable for those text fields.
+
+For JSON-LD payloads, a producer and consumer could also agree to use an external context advertised through the JSON-LD context link relation:
+
+```http
+Link: <https://example.org/context.jsonld>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"
+```
+
+In this arrangement, keeping the linked context stable for the lifetime of the stream lets consumers interpret its messages consistently.
+
+</div>
+
+## Subprotocol negotiation: WebSockets ## {#websocket-live-streams}
+
+<div class="example">
+
+A WebSocket client and server ([[WebSockets]]) agree on a serialization during the opening handshake. In this example, they use the illustrative tokens `rdfm.ld-json` for JSON-LD and `rdfm.n-triples` for N-Triples, with one [=RDF Message=] per WebSocket message.
+
+The client offers both serializations:
+
+```http
+GET /stream HTTP/1.1
+Host: example.org
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
+Sec-WebSocket-Version: 13
+Sec-WebSocket-Protocol: rdfm.ld-json, rdfm.n-triples
+```
+
+The server selects N-Triples:
+
+```http
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+Sec-WebSocket-Protocol: rdfm.n-triples
+```
+
+```text
+WebSocket message:
+<https://example.org/s1> <https://example.org/p> <https://example.org/o1> .
+```
+
+The same technique could negotiate other RDF serializations, including binary serializations carried in binary WebSocket messages.
+
+</div>
+
+## Message metadata: MQTT and other brokers ## {#message-broker-live-streams}
+
+<div class="example" id="mqtt-live-streams">
+
+An MQTT 5 producer ([[mqtt-5]]) uses the PUBLISH `Content Type` property to indicate the RDF serialization. Here, each PUBLISH payload carries one [=RDF Message=] in JSON-LD:
+
+```text
+PUBLISH topic: observations
+Content Type: application/ld+json
+Payload: {"@id":"https://example.org/s1","https://example.org/p":"value"}
+```
+
+</div>
+
+<div class="example" id="kafka-live-streams">
+
+Where a suitable native content type property is unavailable, producers and consumers could agree on a custom header. For example, a Kafka record could carry one [=RDF Message=] in N-Triples and identify its serialization using `RDF-Message-Content-Type`:
+
+```text
+topic: observations
+headers:
+  RDF-Message-Content-Type: application/n-triples
+value:
+  <https://example.org/s1> <https://example.org/p> <https://example.org/o1> .
+```
+
+Similar arrangements could use message properties, headers, or shared topic metadata with AMQP, NATS, Pulsar, and other brokers. The producer and consumer agree on the metadata and the mapping of broker messages to [=RDF Messages=].
+
+</div>
+
+# Use cases # {#examples}
+
+## An archive of an RDF Stream ## {#stream-archive}
+
+When you write out an [=RDF Message Log=] into a file, all [=RDF Messages=] are preserved when deserializing it again.
+They are streamed out in the same order as they were written into the file.
+
+Without the semantics of an [=RDF Message=], and without the syntax for it, trying to reconstruct the intended message becomes slow and cannot be solved without using sub-optimal heuristics.
+The performance loss is due to the fact that there could always be another quad at the end of the file that still needs to be considered for the message, as you cannot rely on the quads being grouped together.
+A heuristic is needed as you can only guess that e.g. subject-based star patterns, or maybe a [[!CBD]], or maybe a named graph is going to be used.
+This is what is being used by [the Linked Data Event Streams “member extraction” step](https://semiceu.github.io/LinkedDataEventStreams/#members).
+
+## CSV on the Web rows ## {#csvw-rows}
+
+[CSV on the Web (CSVW)](https://www.w3.org/TR/csv2rdf/) metadata describes how tabular data is interpreted as RDF. Each data row provides a natural boundary for an [=RDF Message=]: all triples generated from that row can be interpreted together as one RDF Dataset in its default graph. A producer can emit these messages in row order as an [=RDF Message Stream=].
+
+<div class="example">
+
+The CSV file `products.csv` contains two data rows:
+
+```text
+id,name,color
+p1,Hairdryer DRY 2000,red
+p2,27-inch 4K Monitor 2700P,black
+```
+
+Its CSVW metadata file, `products.csv-metadata.json`, defines the subject IRI for each row and the predicates for its cells:
+
+```json
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "url": "products.csv",
+  "tableSchema": {
+    "aboutUrl": "https://example.org/products/{id}",
+    "columns": [
+      { "name": "id", "suppressOutput": true },
+      { "name": "name", "propertyUrl": "https://schema.org/name" },
+      { "name": "color", "propertyUrl": "https://schema.org/color" }
+    ]
+  }
+}
+```
+
+Using CSVW's minimal conversion mode, a producer groups the triples generated from each data row into one message. Serialized as a Turtle [=RDF Message Log=], the result is:
+
+```turtle
+VERSION "1.2-basic-messages"
+PREFIX schema: <https://schema.org/>
+
+# Message from the first data row
+<https://example.org/products/p1>
+    schema:name "Hairdryer DRY 2000" ;
+    schema:color "red" .
+MESSAGE
+# Message from the second data row
+<https://example.org/products/p2>
+    schema:name "27-inch 4K Monitor 2700P" ;
+    schema:color "black" .
+```
+
+The `id` column supplies the subject IRI without generating a separate triple. Each row contributes two triples, and the `MESSAGE` delimiter preserves the row boundary in the log. The header row and metadata describe how to interpret the data; they are not messages in this stream.
+
+</div>
+
+This example applies RDF Message boundaries to CSVW conversion output. CSVW itself does not define the `MESSAGE` delimiter. A consumer can process each row's RDF independently, without first collecting the RDF for the entire table.
+
+## SPARQL CONSTRUCT results ## {#sparql-construct-messages}
+
+<figure>
+<div class="example" highlight="sparql">
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX dbp: <http://dbpedia.org/property/>
+CONSTRUCT {
+  ?company a dbo:Company ;
+       dbo:location ?location .
+  
+  ?location rdf:type dbo:Country ;
+            rdfs:label ?lname ;
+            dbp:populationCensus ?pop .
+} WHERE {
+    ?company dbo:location | dbo:locationCountry ?location .
+    
+    ?location rdf:type dbo:Country ;
+              rdfs:label ?lname ;
+              dbp:populationCensus | dbo:populationTotal ?pop .
+    
+    FILTER (LANG(?lname) = "en")
+} ORDER BY ?location LIMIT 10000
+```
+</div>
+<figcaption>If the query engine would support RDF Message Logs to indicate that groups of triples are part of a certain result, it would speed up clients that want to use the message as a meaningful concept.</figcaption>
+</figure>
+
+<!-- TODO: fix the example, the query times out currently -->
+
+The example (Test it using the [DBpedia SPARQL endpoint](https://dbpedia.org/sparql)) generates 10000 companies in countries and lists the population number of the country.
+Now imagine that a consumer wants to process the results of this SPARQL query, where each construct result is an [=RDF Message=].
+While the server could have grouped the quads for the consumer, the consumer will have to re-construct the BGP in the CONSTRUCT clause again on the client before it can proceed.
+The obvious solution here is to use an [=RDF Message Stream=].
+
+## RiverBench dataset distributions ## {#riverbench-dataset-distributions}
+
+Benchmark datasets in [RiverBench](https://w3id.org/riverbench/) are streams of RDF datasets, where each RDF dataset can be processed individually as an RDF Message. They represent real-world use cases of streaming RDF data.
+For example, the [officegraph dataset](https://w3id.org/riverbench/datasets/officegraph/dev) consists of almost 15 million RDF graphs with IoT measurements (see example below).
+
+<figure>
+<div class="example" highlight="turtle">
+```turtle
+PREFIX ic:    <https://interconnectproject.eu/example/>
+PREFIX om:    <http://www.wurvoc.org/vocabularies/om-1.8/>
+PREFIX saref: <https://saref.etsi.org/core/>
+PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
+
+ic:property_R5_56__co2_
+        a       ic:CO2Level .
+
+ic:measurement_R5_56__co2__0
+        a                        saref:Measurement;
+        saref:hasTimestamp       "2022-02-28T23:59:00"^^xsd:dateTime;
+        saref:hasValue           "504"^^xsd:float;
+        saref:isMeasuredIn       om:partsPerMillion;
+        saref:relatesToProperty  ic:property_R5_56__co2_ .
+```
+</div>
+<figcaption>Example of an RDF Message in the officegraph dataset.</figcaption>
+</figure>
+
+To distribute this stream, TAR archives had previously been used, where each file in the archive had been an RDF Message in the stream.
+This was greatly improved by using an [=RDF Message Log=] serialization instead, as this allowed to save the entire stream into a single file, while still being able to reconstruct the individual messages again.
+Currently, [all datasets in RiverBench](https://w3id.org/riverbench/v/dev/datasets) are distributed as RDF Message Logs in the N-Triples/N-Quads formats (the "flat" distributions).
+
+As an alternative, [Jelly-RDF](https://w3id.org/jelly) distributions are also available, where the entire stream is serialized as a single `.jelly` file. In Jelly-RDF 1.2 files native RDF Message delimiters are available. In Jelly-RDF 1.1 and earlier, each [Jelly frame](https://w3id.org/jelly/1.1.x/user-guide/#stream-frames) corresponds to one RDF dataset.
+
+## Nanopublications ## {#nanopublications}
+
+A [Nanopublication](https://nanopub.net/) is a small RDF dataset that contains an assertion, its provenance, and publication information. Nanopublications are stored and exchanged by a network of services (registries and query endpoints). Exchanging each Nanopublication individually leads to significant overhead, due to repeated HTTP requests necessitated by the lack of a format for grouping multiple Nanopublications together. This issue was resolved by using [Jelly](https://w3id.org/jelly/) to serialize multiple Nanopublications into a single byte stream, where each Nanopublication corresponds to a [Jelly-RDF 1.1 frame](https://w3id.org/jelly/1.1.x/user-guide/#stream-frames).
+
+Using an [=RDF Message Log=] serialization to group multiple Nanopublications into a single file would also solve this problem, while still allowing each Nanopublication to be processed individually as an [=RDF Message=].
+
+<pre class=biblio>
+{
+  "RDF-M": {
+    "title": "RDF Messages",
+    "href": "https://w3c-cg.github.io/rsp/spec/messages",
+    "status": "Draft Community Group Report",
+    "publisher": "W3C RDF Stream Processing Community Group"
+  },
+  "mqtt-5": {
+    "authors": [
+      "Andrew Banks",
+      "Ed Briggs",
+      "Ken Borgendale",
+      "Rahul Gupta"
+    ],
+    "href": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
+    "title": "MQTT Version 5.0",
+    "status": "OASIS Standard",
+    "publisher": "OASIS",
+    "deliveredBy": [
+      "https://www.oasis-open.org/committees/mqtt/"
+    ]
+  }
+}
+</pre>
+
+<style>
+table { border-collapse: collapse }
+table.simple td, table th { border: 1px solid #444; padding: 0.2em 0.5em; }
+</style>

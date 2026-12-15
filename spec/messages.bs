@@ -6,23 +6,38 @@ Status: LD
 Default Biblio Status: snapshot
 Markup Shorthands: markdown yes
 URL: https://w3c-cg.github.io/rsp/spec/messages
-Editor: Pieter Colpaert, https://pietercolpaert.be
+Editor: Pieter Colpaert, IMEC https://knows.idlab.ugent.be, https://pietercolpaert.be
 Editor: Piotr Sowiński, NeverBlink https://www.neverblink.eu/, https://ostrzyciel.eu/
 Repository: https://github.com/w3c-cg/rsp
-Abstract: Concepts and abstract data model for RDF Messages
+Abstract: Extends RDF 1.2 Concepts and Abstract Data Model with the concepts of RDF Messages, RDF Message Streams, RDF Message Logs, and RDF Message Stream Profiles.
 </pre>
 
 # Introduction # {#introduction}
 
-This specification defines the concepts of RDF Messages, RDF Message Streams, and RDF Message Logs, as well as the syntax for serializing RDF Message Logs in various RDF serialization formats.
+This specification extends RDF 1.2 Concepts and Abstract Data Model [[!rdf12-concepts]] with the abstract concepts of [=RDF Messages=], [=RDF Message Streams=], [=RDF Message Logs=], and [=RDF Message Stream Profiles=], as well as new [[#version-labels|version labels]]. It does not define a concrete syntax: serializations of [=RDF Message Logs=] are defined in separate specifications (see [[#rdf-message-logs-serialization]]).
 
-The companion document [RDF Messages Tests](messages-tests) defines interoperability tests for RDF Message Logs and supported serialization formats.
+For an informative introduction to these concepts, with diagrams, examples, and use cases, see the [RDF Messages Primer](primer).
 
 In this document, we are discussing *message-level* streaming, where streams are sequences of discrete messages – each message may contain multiple RDF triples or quads. This is in contrast to *triple-* or *quad-level* streaming of RDF data, where streams are sequences of individual RDF triples or quads. For quad-level streaming, please refer to, for example: [[!n-quads]], [[!n-triples]], and [[!json-ld11-streaming]].
 
 Note: Quad-level streaming is complementary to message-level streaming, and both can be used together. This is the case, for example, in the [Jelly](https://w3id.org/jelly/) serialization format, as well as some of the formats proposed in [[#rdf-message-logs-serialization]].
 
-## RDF Messages ## {#rdf-messages}
+## Document set ## {#document-set}
+
+The RDF Messages specifications consist of the following documents:
+
+ * [RDF Messages Primer](primer) – an informative introduction to the concepts, with examples, use cases, and pointers to [=RDF Message Stream Profiles=].
+ * RDF Messages (this document) – the abstract terms and concepts.
+ * Serializations of [=RDF Message Logs=]:
+    * [RDF Message Logs in N-Triples, N-Quads, Turtle, and TriG](serializations/turtle)
+    * [RDF Message Logs in NDJSON-LD](serializations/ndjson-ld)
+    * [RDF Message Logs in YAML-LD](serializations/yaml-ld)
+    * [RDF Message Logs in RDF/XML](serializations/rdf-xml)
+ * [=RDF Message Stream Profiles=] developed in this Community Group:
+    * [RDF Time Series Sources](https://w3id.org/tss/specification)
+ * [RDF Messages Tests](messages-tests) – general requirements for interoperability tests, and links to the test suites for each serialization.
+
+# RDF Messages # {#rdf-messages}
 
 An <dfn>RDF Message</dfn> is an [RDF Dataset](https://www.w3.org/TR/rdf12-concepts/#dfn-rdf-dataset) that is intended to be interpreted atomically as a single communicative act.
 A message can be empty (contain no quads).
@@ -31,43 +46,9 @@ Note: While no formal restrictions on the size of an RDF Message are defined, RD
 
 Note: There is no structural difference between an RDF Message and a RDF dataset. The difference is only in the intended interpretation of the data.
 
-<figure>
-<div class="example" highlight="turtle">
-```turtle
-PREFIX as: <https://www.w3.org/ns/activitystreams#>
-PREFIX ex: <https://example.org/>
+Note: This specification does not provide any mechanism for referring to an RDF Message (for example, with an IRI). You can instead refer to resources defined within the message. See the [primer](primer#rdf-messages) for examples.
 
-ex:like-1 a as:Like ;
-  as:object ex:blogpost-1 ;
-  as:actor <https://pietercolpaert.be/#me> .
-```
-</div>
-<figcaption>Example of a social RDF Message using the [[!activitystreams-vocabulary]] vocabulary.</figcaption>
-</figure>
-
-<figure>
-<div class="example" highlight="turtle">
-```turtle
-PREFIX sosa: <http://www.w3.org/ns/sosa/>
-PREFIX qudt: <http://qudt.org/schema/qudt/>
-PREFIX unit: <http://qudt.org/vocab/unit/>
-PREFIX ex: <https://example.org/>
-
-ex:obs1 a sosa:Observation ;
-    sosa:observedProperty ex:TemperatureAccuracy ;
-    sosa:isObservedBy ex:IBS-TH2-Plus-T-687343;
-    sosa:hasResult [ 
-            qudt:value 0.5 ;
-            qudt:hasUnit unit:DEG_C ;
-    ] .
-```
-</div>
-<figcaption>Example of an IoT measurement RDF Message using the [[!vocab-ssn]] vocabulary.</figcaption>
-</figure>
-
-Note: This specification does not provide any mechanism for referring to an RDF Message (for example, with an IRI). You can instead refer to resources defined within the message, such as to `ex:like-1` or `ex:obs1` in the examples above.
-
-## RDF Message Streams ## {#rdf-message-streams}
+# RDF Message Streams # {#rdf-message-streams}
 
 An <dfn>RDF Message Stream</dfn> is an ordered, potentially unbounded sequence of [=RDF Messages=].
 
@@ -85,6 +66,10 @@ For example, if each message describes the state of a domestic cat at a certain 
 An [=RDF Message Stream Profile=] may indicate that all messages in a stream should be interpreted together. In this case, it could be concluded that the cat is running and sleeping at the same time, which is a contradiction.
 </div>
 
+## Blank nodes ## {#blank-nodes}
+
+Blank node identifiers in [=RDF Message Streams=] and [=RDF Message Logs=] are scoped to the message they occur in. This allows for processing very long streams without having to worry about blank node identifier collisions or memory exhaustion. In case messages need to be linked together, it is recommended to use IRIs or skolemization.
+
 ## RDF Message Stream Producers and Consumers ## {#producers-consumers}
 
 An <dfn>RDF Message Stream Producer</dfn> can make an [=RDF Message Stream=] available to be consumed by an <dfn>RDF Message Stream Consumer</dfn> using a stream protocol.
@@ -93,28 +78,7 @@ The underlying stream protocol is out of scope of this specification. It can be 
 
 Stream protocols used for [=RDF Message Streams=] may support any streaming semantics, such as delivery guarantees, ordering, and flow control (pull-based, push-based, etc.).
 
-Note: An RDF Message Stream can be created ad-hoc, and describes only one specific "instance" of a stream. This allows streaming protocols to have freedom in how they manage ordering, stream lifecycle, delivery guarantees, flow control, and other streaming semantics. See the examples below for more details.
-
-<div class="example">
-An HTTP server exposes a file at `https://example.org/stream`. This file contains an [=RDF Message Log=] serialization of an [=RDF Message Stream=]. A client can consume the stream by sending an HTTP GET request to that URL, and parsing the response as an [=RDF Message Stream=].
-
-In this example, the server is the **stream producer**, and the client is the **stream consumer**. The stream protocol is HTTP. The RDF Message Stream only exists over the course of the HTTP request.
-</div>
-
-<div class="example">
-An MQTT broker ([[mqtt-5]]) hosts a topic `iot/temperature` to which RDF Messages are published by an IoT thermometer. Multiple clients, at different points in time, subscribe to that topic to consume the RDF Messages being published. Because of the used Quality-of-Service settings (QoS 0), some messages maybe be lost or reordered, resulting in different clients seeing different subsets of the messages published on the topic.
-
-In this example:
-
-- The IoT thermometer is a **stream producer** that produces an [=RDF Message Stream=] by publishing RDF Messages to the MQTT broker, which acts as the **stream consumer**.
-- For each individual client, the MQTT broker is a **stream producer** that produces an [=RDF Message Stream=] by sending RDF Messages to the client, which acts as the **stream consumer**.
-
-For example, for 5 clients subscribing to the topic, there would be 6 different [=RDF Message Streams=]: one from the IoT thermometer to the MQTT broker, and one from the MQTT broker to each of the 5 clients. Each of these streams may have different messages in them and have a different order, due to the Quality-of-Service settings and the clients subscribing to the stream at different points in time.
-
-Note that here we are discussing the RDF Message Stream from the perspective of the consumers. If some messages are lost between the producer and the consumer, then the two parties observe effectively two different streams.
-</div>
-
-Issue: Add a diagram illustrating RDF Messages, an RDF Message Stream, stream producers, and stream consumers.
+Note: An RDF Message Stream can be created ad-hoc, and describes only one specific "instance" of a stream. This allows streaming protocols to have freedom in how they manage ordering, stream lifecycle, delivery guarantees, flow control, and other streaming semantics. See the [primer](primer#producers-consumers) for examples.
 
 Issue: Find out and document the similarities/differences to the [RDF-JS Stream interface](https://rdf.js.org/stream-spec/)
 
@@ -122,41 +86,35 @@ Issue: Find out and document the similarities/differences to the [RDF-JS Stream 
 
 A producer can advertise that a channel carries [=RDF Messages=] through channel or subscription metadata, protocol-message metadata, or an agreement between producer and consumer. Such information can identify the RDF serialization and how message boundaries are represented, as well as any context needed to interpret the payloads.
 
-The discovery mechanism and its mapping to a particular stream protocol are out of this specification at this moment. The techniques in [[#stream-discovery-examples]] illustrate some possibilities; neither the protocols nor the ways of using them form a closed list.
+The discovery mechanism and its mapping to a particular stream protocol are out of scope of this specification at this moment. The [primer](primer#stream-discovery-examples) illustrates some possibilities; neither the protocols nor the ways of using them form a closed list.
 
-## RDF Message Logs ## {#rdf-message-logs}
+# RDF Message Logs # {#rdf-message-logs}
 
 An <dfn>RDF Message Log</dfn> is a static representation of an [=RDF Message Stream=], which can be used for archiving, sharing, and processing the messages in the stream at a later point in time. 
 
 The log can be serialized from an [=RDF Message Stream=], and/or deserialized into an [=RDF Message Stream=].
 
-<figure>
-<div class="example" highlight="turtle">
-```turtle
-# a message defining the context
-ex:Stream1 a ex:Dataset;
-    rdfs:comment "A log of messages that appeared on a stream" .
-MESSAGE # a next message is an observation in the stream
-ex:Observation1
-    a sosa:Observation ;
-    sosa:resultTime "2026-01-01T00:00:00Z"^^xsd:dateTime ;
-    sosa:hasSimpleResult "..." .
-MESSAGE # an empty message
-MESSAGE # another observation
-ex:Observation2
-    a sosa:Observation ;
-    sosa:resultTime "2026-01-01T00:10:00Z"^^xsd:dateTime ;
-    sosa:hasSimpleResult "..." .	
-```
-</div>
-<figcaption>Example of an [=RDF Message Log=] publishing the [=RDF Messages=] that appeared in a stream so far.</figcaption>
-</figure>
+## Serializations ## {#rdf-message-logs-serialization}
 
-Issue: Can we provide an example of an RDF Message Log that does not use any of the formats that we define in the next section, to illustrate the concept of an RDF Message Log without relying on the syntax of a specific format?
+In this specification we propose that all RDF serializations MUST implement a way to group quads into [=RDF Messages=].
+This way, a [=RDF Message Stream Consumer=] can write the stream into an [=RDF Message Log=] that can be read again by a [=RDF Message Stream Producer=] into an [=RDF Message Stream=].
 
-Note: A consumer, such as an RSP-QL engine, may need a timestamp for each [=RDF Message=], for example to assign it to a window. Which timestamp to use, where to find it in a message, its syntax, and its semantics are defined by an [=RDF Message Stream Profile=] (see [[#rdf-message-stream-profiles]]). For example, [Linked Data Event Streams](https://w3id.org/ldes/specification) lets a producer indicate the timestamp property using `ldes:timestampPath`.
+The following specifications define how to do so for existing RDF serializations:
 
-Blank node identifiers in RDF Message Streams and RDF Message Logs are scoped to the message they occur in. This allows for processing very long streams without having to worry about blank node identifier collisions or memory exhaustion. In case messages need to be linked together, it is recommended to use IRIs or skolemization.
+ * [RDF Message Logs in N-Triples, N-Quads, Turtle, and TriG](serializations/turtle)
+ * [RDF Message Logs in NDJSON-LD](serializations/ndjson-ld)
+ * [RDF Message Logs in YAML-LD](serializations/yaml-ld)
+ * [RDF Message Logs in RDF/XML](serializations/rdf-xml)
+
+The goal is for these definitions to end up in the respective serialization specifications in the future.
+
+These serializations can be used by [=RDF Message Stream Profiles=], but a profile may also define its own way of serializing or exchanging its messages (see [[#rdf-message-stream-profiles]]).
+
+Efficient interchange of [=RDF Message Logs=] may also be done using binary RDF serializations, such as [Jelly](https://w3id.org/jelly/), which already has built-in support for grouping quads into messages. We propose that Jelly and similar formats use the definitions from this specification to define the semantics of RDF Messages.
+
+Jelly-RDF 1.2 has native support for RDF Messages, with [message boundary delimiters](https://w3id.org/jelly/1.2.x/specification/serialization/#message-boundaries). Jelly-RDF 1.1 and earlier have no explicit support for RDF Messages, however, it can be assumed that each RdfStreamFrame represents a single [=RDF Message=].
+
+Note: While we do define content types for the RDF Message Log serialization formats, this does not imply that the serialization needs to be used over HTTP only. The use of alternative transport mechanisms is equally valid and encouraged.
 
 ## Version labels ## {#version-labels}
 
@@ -249,7 +207,7 @@ Accept: application/trig; version=1.1-messages
 ```
 </div>
 
-## RDF Message Stream Profiles ## {#rdf-message-stream-profiles}
+# RDF Message Stream Profiles # {#rdf-message-stream-profiles}
 
 An <dfn>RDF Message Stream Profile</dfn> is a published specification that indicates how the [=RDF Messages=] in an [=RDF Message Stream=] are to be interpreted for a certain use case. An [=RDF Message Stream=] can indicate one or more [=RDF Message Stream Profiles=] it adheres to, so that an [=RDF Message Stream Consumer=] knows how to interpret its messages.
 
@@ -263,587 +221,11 @@ An [=RDF Message Stream Profile=] can, for example, define:
  * which retention policies apply to the stream;
  * whether messages are to be interpreted together, overruling the default described in [[#scope]].
 
-<div class="example">
-[Linked Data Event Streams](https://w3id.org/ldes/specification) (LDES) is an RDF Message Stream Profile. It defines how to describe the stream and its members, and allows a producer to indicate, among others, the property of a member that contains its timestamp (`ldes:timestampPath`), the property that links a member to the subject it is a version of (`ldes:versionOfPath`), and the retention policies that apply to the stream.
-</div>
+An [=RDF Message Stream Profile=] can use the serializations of [=RDF Message Logs=] listed in [[#rdf-message-logs-serialization]] to exchange its messages. However, it is not required to: a profile may also introduce its own serialization for the messages in the stream, for example one that is tailored to the data of its use case, or exchange its messages through push-based mechanisms, such as a message broker or a WebSocket connection, that carry one [=RDF Message=] at a time and do not need a serialization of an [=RDF Message Log=] at all. In all cases, the messages remain [=RDF Messages=] as defined in this specification.
 
-<div class="example">
-[RDF Time Series Snippets](https://w3id.org/tss) (RDF-TSS) can be used as an RDF Message Stream Profile for streams in which each message contains a snippet of a time series. It defines how to interpret the data points and their timestamps that are compactly encoded within a message.
-</div>
+Note: A consumer, such as an RSP-QL engine, may need a timestamp for each [=RDF Message=], for example to assign it to a window. Which timestamp to use, where to find it in a message, its syntax, and its semantics are defined by an [=RDF Message Stream Profile=].
 
-
-
-# Serializing and parsing RDF Message Logs # {#rdf-message-logs-serialization}
-
-In this specification we propose that all RDF serializations MUST implement a way to group quads into [=RDF Messages=].
-This way, a [=RDF Message Stream Consumer=] can write the stream into an [=RDF Message Log=] that can be read again by a [=RDF Message Stream Producer=] into an [=RDF Message Stream=].
-
-Note: While we do define content types for the RDF Message Log serialization formats, this does not imply that the serialization needs to be used over HTTP only. The use of alternative transport mechanisms is equally valid and encouraged.
-
-## N-Triples, N-Quads, Turtle, and TriG ## {#turtle}
-
-We propose to extend the existing N-Triples, N-Quads, Turtle, and TriG formats to support RDF Messages. These extended formats are NOT backwards-compatible with existing parsers, as they require support for the new [[#message-delimiters]] syntax.
-
-### Version announcement ### {#version-announcement}
-
-Concrete RDF syntaxes (e.g., [[!rdf12-turtle]]) are being revised in RDF 1.2 to support in-line version announcements. This allows for communicating to the parser which features of the syntax are used in the file.
-
-We extend this mechanism by adding three new version labels for RDF syntaxes that support RDF Messages (see [[#version-labels]]). If a parser encounters a version label with the "-messages" suffix, it should expect the file to contain `MESSAGE` directives. Therefore, if the parser does not support RDF Messages, it should reject the file as invalid.
-
-In N-Triples ([[!rdf12-n-triples]]) and N-Quads ([[!rdf12-n-quads]]), the version announcement has one legal form (`VERSION`):
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-<http://example.org/spiderman> <http://example.org/enemyOf> <http://example.org/green-goblin> .
-```
-</div>
-
-In Turtle ([[!rdf12-turtle]]) and TriG ([[!rdf12-trig]]), the version announcement can be done in the same manner:
-
-<div class="example">
-```turtle
-VERSION "1.2-basic-messages"
-PREFIX ex: <http://example.org/>
-ex:spiderman ex:enemyOf ex:green-goblin .
-```
-</div>
-
-Or, alternatively, with the old-style `@version` directive:
-
-<div class="example">
-```turtle
-@version "1.1-messages" .
-@prefix ex: <http://example.org/> .
-ex:spiderman ex:enemyOf ex:green-goblin .
-```
-</div>
-
-
-
-### Message delimiters ### {#message-delimiters}
-
-When the version label of the document being parsed has the "-messages" suffix, the parser MUST:
-
- 1. Consider every triple or quad in the document as part of an [=RDF Message=].
- 2. Triples or quads are added to the current message as long as no delimiter or EOF has been encountered.
- 3. When a delimiter is encountered, the current [=RDF Message=] is finalized. The next message is opened only if a triple, quad, or another delimiter is encountered after the current delimiter.
- 4. If a delimiter is encountered before any triple or quad in the document, the first message is empty.
- 5. When the end of the file is reached, the current [=RDF Message=] is finalized, if one is open.
-
-Note: A trailing delimiter immediately followed by EOF does not create an additional empty message.
-
-Note: A dedicated message delimiter syntax is required because comments are ignored by RDF parsers and therefore cannot reliably delimit messages. Also, each message may have its own implicit context or profile, and blank node scoping is defined per message. A new syntax makes these message-level semantics explicit and avoids accidental cross-message assertions or blank node collisions.
-
-For N-Triples and N-Quads, the `directive` grammar production is extended as follows:
-
-```ebnf
-directive        ::= versionDirective | messageDirective
-messageDirective ::= 'MESSAGE'
-```
-
-`messageDirective` is a message delimiter.
-
-For example, this is an N-Triples file with two messages:
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
-<http://example.org/message_1> <http://example.org/hasNumber> "1" .
-MESSAGE
-<http://example.org/message_2> <http://example.org/hasValue> "Goodbye, world!" .
-```
-</div>
-
-This is a file with one empty message followed by one message with two triples:
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-MESSAGE
-<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
-<http://example.org/message_1> <http://example.org/hasNumber> "2" .
-```
-</div>
-
-And this is a file with only one message with one triple:
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
-MESSAGE
-```
-</div>
-
-Finally, this is a file with one message with one triple, followed by two empty messages:
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
-MESSAGE
-MESSAGE
-MESSAGE # last delimiter ignored, as it is not followed by statements or delimiters
-```
-</div>
-
-For Turtle and TriG, the `directive` grammar production is extended as follows:
-
-```ebnf
-directive     ::= prefixID | base | version | message
-                  | sparqlPrefix | sparqlBase | sparqlVersion | sparqlMessage
-message       ::= '@message' '.'
-sparqlMessage ::= 'MESSAGE'
-```
-
-For example, this is a TriG file with two messages:
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-PREFIX ex: <http://example.org/>
-ex:message_1 {
-  ex:person ex:says "Hello, world!" ;
-}
-ex:message_1 ex:hasNumber 1 .
-MESSAGE
-ex:message_2 {
-  ex:person ex:says "Goodbye, world!" ;
-}
-ex:message_2 ex:hasNumber 2 .
-MESSAGE
-```
-</div>
-
-And this is a Turtle file with two messages in the old-style syntax:
-
-<div class="example">
-```turtle
-@version "1.2-messages" .
-@prefix ex: <http://example.org/> .
-ex:person ex:says "Hello, world!" .
-@message .
-ex:person ex:says "Goodbye, world!" .
-```
-</div>
-
-Note: Because blank node identifiers are scoped to the message they occur in, the same blank node identifier can be used in different messages without causing collisions. Typically parsers that insert triples/quads into an RDF store remap blank node identifiers from the parsed file to internal identifiers. To implement RDF Messages, parsers should reset their blank node identifier mapping when a message delimiter is encountered, so that the same blank node identifier can be reused in the next message in the log without causing collisions.
-
-### Repeated PREFIX and BASE directives ### {#prefixes-and-base-iris}
-
-Repated `PREFIX` and `BASE` directives are allowed in Turtle and TriG RDF Message Logs – see [Example 12 in RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/#ex-turtle-abbreviations). If, for example, `PREFIX ex:` is defined in the document, and then later `PREFIX ex:` is defined again with a different IRI, the second definition will override the first one for the rest of the document.
-
-Similarly, repeated `PREFIX` and `BASE` directives are allowed in RDF Message Logs, making it possible to easily concatenate Turtle / TriG files into RDF Message Logs.
-
-In this example, the first message uses the `ex:` prefix to refer to `http://example.org/`, while the second message uses the same prefix to refer to `http://different-iri.org/`:
-
-<div class="example">
-```turtle
-VERSION "1.2-messages"
-PREFIX ex: <http://example.org/>
-ex:person ex:says "Hello, world!" .
-MESSAGE
-PREFIX ex: <http://different-iri.org/>
-ex:person ex:says "Goodbye, world!" .
-```
-</div>
-
-
-
-## JSON-LD ## {#json-ld}
-
-Issue: This discussion is preliminary, yet on-going, in the JSON-LD group itself with a proposal called [newline delimited JSON-LD](https://github.com/json-ld/ndjson-ld/issues/1). We propose that that specification becomes the preferred way of adding messages support in JSON-LD. It is [already implemented in some libraries](https://github.com/eclipse-rdf4j/rdf4j/issues/2840) and it is already being used in some projects.
-
-In the [NDJSON](https://github.com/ndjson/ndjson-spec) spec, multiple JSON objects are concatenated together, with each object being separated by a newline character (`\n`). Our proposal for NDJSON-LD applies this format to JSON-LD documents.
-
-Each line in the log MUST be exactly one JSON object. Blank lines are not allowed.
-
-To avoid repeating `@context` in every message while still keeping the format simple, a message in NDJSON-LD MUST be one of the following:
-
-1. A **context message**: a JSON object with exactly one key, `@context`.
-2. An **empty message**: the empty JSON object (`{}`).
-3. A **data message**: any other JSON object that can be interpreted as RDF, optionally using the most recently seen context message. A data message MAY include its own `@context`.
-
-Parsers MUST process NDJSON-LD as follows:
-
-1. Maintain a variable `C` (the active context), initially unset.
-2. For each parsed line `L`, where `L` is a JSON object:
-  1. If `L` is `{}` (an empty message), emit one empty [=RDF Message=]. The value of `C` is unchanged.
-  2. Else if `L` has exactly one key `@context` (a context message), set `C = L["@context"]`.
-  3. Else (a data message):
-    1. Create an effective JSON-LD document `D` from `L` as follows:
-      1. If `C` is unset, set `D = L`.
-      2. If `C` is set, set `D = {"@context": C, "@graph": L}`.
-    2. Expand and convert `D` to RDF, and emit the resulting [=RDF Message=].
-
-Context messages may appear anywhere in the stream and overwrite the previously active context. This allows context changes over time while keeping data messages compact.
-
-Note: When a data message includes `@context`, it is treated as part of the message data and wrapped as `{"@context": C, "@graph": L}`, where the message's local `@context` is processed as part of the graph relative to the envelope context `C`. The local `@context` in the message does not change `C` for subsequent messages.
-
-Issue: What should be the content type for this format? RDF4J currently uses `application/x-ld+ndjson` – [see the pull request](https://github.com/eclipse-rdf4j/rdf4j/pull/2845).
-
-<figure>
-<div class="example" highlight="json">
-```json
-{"@context": "https://schema.org/"}
-{"@type": "Product", "name": "Hairdryer DRY 2000", "color": "red"}
-{}
-{"@type": "Product", "name": "27-inch 4K Monitor 2700P", "color": "black"}
-{"@context": "https://example.org/other-vocab/"}
-{"@type": "OtherType", "name": "Switched context"}
-```
-</div>
-<figcaption>Example of an [=RDF Message Log=] in the NDJSON-LD serialization format with a context message, an empty message, and data messages interpreted using the active context.</figcaption>
-</figure>
-
-## YAML-LD ## {#yaml-ld}
-
-Issue: Tracked as <w3c-cg/rsp#4>. The format proposed here is incompatible with the [YAML-LD Final Community Group Report](https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/), which proposes to instead transform YAML streams into a top-level array in a JSON-LD document. The discussion on this topic is still on-going and must be resolved in collaboration with the newly-rechartered JSON-LD WG.
-
-The [[!YAML]] format includes built-in support for *YAML streams*, where multiple YAML documents are concatenated together, with each document being separated typically by a line containing three dashes (`---`). We propose to use that mechanism to serialize [=RDF Message Logs=], where each YAML document corresponds to an [=RDF Message=].
-
-This is made discoverable with a new content-type: `Content-Type: application/rdfm+yaml`
-
-Issue: Is this the correct content type?
-
-<figure>
-<div class="example" highlight="yaml">
-```yaml
-"@context": https://schema.org/
-"@type": Product
-name: Hairdryer DRY 2000
-color: red
----
-"@context": https://schema.org/
-"@type": Product
-name: 27-inch 4K Monitor 2700P
-color: black
-```
-</div>
-<figcaption>Example of an [=RDF Message Log=] in the YAML-LD serialization format.</figcaption>
-</figure>
-
-## RDF/XML ## {#rdf-xml}
-
-An [=RDF Message Log=] in RDF/XML is a single XML document that wraps the messages in an outer element. This format is NOT backwards-compatible with existing RDF/XML parsers. An RDF/XML parser without support for RDF Messages is expected to reject such a document, because `rdf:RDF` is not allowed as a property element name [[!rdf12-xml]].
-
-The `rdfm` XML namespace prefix in this specification refers to the namespace `https://w3c-cg.github.io/rsp/spec/messages#`.
-
-The root element of an XML document containing an [=RDF Message Log=] MUST be the `<rdfm:MessageLog>` element. The children of `<rdfm:MessageLog>` MUST be zero or more `<rdf:RDF>` elements, each representing one [=RDF Message=]. Each `<rdf:RDF>` element is parsed as an RDF/XML document element, as defined in [[!rdf12-xml]]. An empty `<rdf:RDF/>` element represents an empty [=RDF Message=].
-
-Other than `<rdf:RDF>` elements, `<rdfm:MessageLog>` MAY contain whitespace, XML comments, and processing instructions, which parsers MUST ignore. `<rdfm:MessageLog>` MUST NOT contain any other elements or non-whitespace text. In particular, node elements (such as `<rdf:Description>`) MUST NOT appear directly inside `<rdfm:MessageLog>`, even though [[!rdf12-xml]] allows omitting the `<rdf:RDF>` element in standalone documents.
-
-This is made discoverable with a new content-type: `Content-Type: application/x-rdfm+xml`
-
-<figure>
-<div class="example" highlight="xml">
-<xmp>
-<?xml version="1.0" encoding="utf-8"?>
-<rdfm:MessageLog xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfm="https://w3c-cg.github.io/rsp/spec/messages#" xmlns:schema="http://schema.org/">
-<rdf:RDF>
-  <rdf:Description rdf:nodeID="b3">
-    <rdf:type rdf:resource="http://schema.org/Product"/>
-    <schema:name>Hairdryer DRY 2000</schema:name>
-    <schema:color>red</schema:color>
-  </rdf:Description>
-</rdf:RDF>
-<rdf:RDF>
-  <rdf:Description rdf:nodeID="b3">
-    <rdf:type rdf:resource="http://schema.org/Product"/>
-    <schema:name>27-inch 4K Monitor 2700P</schema:name>
-    <schema:color>black</schema:color>
-  </rdf:Description>
-</rdf:RDF>
-</rdfm:MessageLog>
-</xmp>
-</div>
-<figcaption>Example of an [=RDF Message Log=] in the RDF/XML serialization format.</figcaption>
-</figure>
-
-Note: RDF Message Logs in RDF/XML are expected to be read by streaming XML parsers, which can process the `<rdf:RDF>` elements one at a time without having to load the entire document into memory. Examples of such streaming XML parsers include Java StAX.
-
-### Blank nodes ### {#rdf-xml-blank-nodes}
-
-In standalone RDF/XML documents, blank node identifiers (`rdf:nodeID`) are scoped to the entire XML document [[!rdf12-xml]]. In an RDF/XML [=RDF Message Log=], blank node identifiers MUST instead be scoped to the `<rdf:RDF>` element they occur in, in line with [[#rdf-message-logs]]. The same `rdf:nodeID` value used in two different `<rdf:RDF>` elements refers to two different blank nodes.
-
-### Inherited XML attributes and namespaces ### {#rdf-xml-inheritance}
-
-The `<rdfm:MessageLog>` element MAY include XML namespace declarations, as well as the `xml:base` and `xml:lang` attributes. Following the rules of XML [[!XML-NAMES]] [[!XMLBASE]], these apply to all nested `<rdf:RDF>` elements. Each `<rdf:RDF>` element MAY override them with its own declarations, which then apply only to that message.
-
-This allows producers to declare commonly used namespaces once for the whole log, while still making it possible to concatenate existing RDF/XML documents into a log by wrapping them in `<rdfm:MessageLog>`.
-
-The [=RDF Message Log=] version MAY be announced with the `rdf:version` attribute [[!rdf12-xml]] on the `<rdfm:MessageLog>` element, in which case it applies to all messages in the log. See [[#version-labels]].
-
-## Other formats ## {#other-formats}
-
-Efficient interchange of [=RDF Message Logs=] may also be done using binary RDF serializations, such as [Jelly](https://w3id.org/jelly/), which already has built-in support for grouping quads into messages. We propose that Jelly and similar formats use the definitions from this specification to define the semantics of RDF Messages.
-
-Jelly-RDF 1.2 has native support for RDF Messages, with [message boundary delimiters](https://w3id.org/jelly/1.2.x/specification/serialization/#message-boundaries). Jelly-RDF 1.1 and earlier have no explicit support for RDF Messages, however, it can be assumed that each RdfStreamFrame represents a single [=RDF Message=].
-
-# Examples and use cases # {#examples}
-
-## Discovering and carrying RDF Message Streams ## {#stream-discovery-examples}
-
-These examples illustrate ways for producers and consumers to agree on an RDF serialization and message boundaries. The headers, subprotocol names, and mappings shown here are illustrative conventions, rather than requirements of this specification. Other protocols and arrangements can also carry [=RDF Message Streams=]. In each example, messages are interpreted independently as described in [[#scope]].
-
-### Channel metadata: Server-Sent Events ### {#sse-live-streams}
-
-<div class="example">
-
-A producer exposes a Server-Sent Events stream ([[EventSource]]) with the protocol's `text/event-stream` media type. In this example, a custom `RDF-Message-Content-Type` response header tells the consumer that event payloads use JSON-LD, and each event carries one [=RDF Message=]. This separates the channel's media type from the RDF serialization of its payloads.
-
-```http
-Content-Type: text/event-stream
-Cache-Control: no-cache
-RDF-Message-Content-Type: application/ld+json
-```
-
-```text
-event: rdf-message
-data: {"@id":"https://example.org/s1","https://example.org/p":"value"}
-```
-
-Other text-based RDF serializations, such as Turtle, TriG, N-Triples, or N-Quads, could be carried in the event's `data` fields using the same approach. Binary payloads would need an additional encoding suitable for those text fields.
-
-For JSON-LD payloads, a producer and consumer could also agree to use an external context advertised through the JSON-LD context link relation:
-
-```http
-Link: <https://example.org/context.jsonld>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"
-```
-
-In this arrangement, keeping the linked context stable for the lifetime of the stream lets consumers interpret its messages consistently.
-
-</div>
-
-### Subprotocol negotiation: WebSockets ### {#websocket-live-streams}
-
-<div class="example">
-
-A WebSocket client and server ([[WebSockets]]) agree on a serialization during the opening handshake. In this example, they use the illustrative tokens `rdfm.ld-json` for JSON-LD and `rdfm.n-triples` for N-Triples, with one [=RDF Message=] per WebSocket message.
-
-The client offers both serializations:
-
-```http
-GET /stream HTTP/1.1
-Host: example.org
-Upgrade: websocket
-Connection: Upgrade
-Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
-Sec-WebSocket-Version: 13
-Sec-WebSocket-Protocol: rdfm.ld-json, rdfm.n-triples
-```
-
-The server selects N-Triples:
-
-```http
-HTTP/1.1 101 Switching Protocols
-Upgrade: websocket
-Connection: Upgrade
-Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
-Sec-WebSocket-Protocol: rdfm.n-triples
-```
-
-```text
-WebSocket message:
-<https://example.org/s1> <https://example.org/p> <https://example.org/o1> .
-```
-
-The same technique could negotiate other RDF serializations, including binary serializations carried in binary WebSocket messages.
-
-</div>
-
-### Message metadata: MQTT and other brokers ### {#message-broker-live-streams}
-
-<div class="example" id="mqtt-live-streams">
-
-An MQTT 5 producer ([[mqtt-5]]) uses the PUBLISH `Content Type` property to indicate the RDF serialization. Here, each PUBLISH payload carries one [=RDF Message=] in JSON-LD:
-
-```text
-PUBLISH topic: observations
-Content Type: application/ld+json
-Payload: {"@id":"https://example.org/s1","https://example.org/p":"value"}
-```
-
-</div>
-
-<div class="example" id="kafka-live-streams">
-
-Where a suitable native content type property is unavailable, producers and consumers could agree on a custom header. For example, a Kafka record could carry one [=RDF Message=] in N-Triples and identify its serialization using `RDF-Message-Content-Type`:
-
-```text
-topic: observations
-headers:
-  RDF-Message-Content-Type: application/n-triples
-value:
-  <https://example.org/s1> <https://example.org/p> <https://example.org/o1> .
-```
-
-Similar arrangements could use message properties, headers, or shared topic metadata with AMQP, NATS, Pulsar, and other brokers. The producer and consumer agree on the metadata and the mapping of broker messages to [=RDF Messages=].
-
-</div>
-
-## An archive of an RDF Stream ## {#stream-archive}
-
-When you write out an [=RDF Message Log=] into a file, all [=RDF Messages=] are preserved when deserializing it again.
-They are streamed out in the same order as they were written into the file.
-
-Without the semantics of an [=RDF Message=], and without the syntax for it, trying to reconstruct the intended message becomes slow and cannot be solved without using sub-optimal heuristics.
-The performance loss is due to the fact that there could always be another quad at the end of the file that still needs to be considered for the message, as you cannot rely on the quads being grouped together.
-A heuristic is needed as you can only guess that e.g. subject-based star patterns, or maybe a [[!CBD]], or maybe a named graph is going to be used.
-This is what is being used by [the Linked Data Event Streams “member extraction” step](https://semiceu.github.io/LinkedDataEventStreams/#members).
-
-## CSV on the Web rows ## {#csvw-rows}
-
-[CSV on the Web (CSVW)](https://www.w3.org/TR/csv2rdf/) metadata describes how tabular data is interpreted as RDF. Each data row provides a natural boundary for an [=RDF Message=]: all triples generated from that row can be interpreted together as one RDF Dataset in its default graph. A producer can emit these messages in row order as an [=RDF Message Stream=].
-
-<div class="example">
-
-The CSV file `products.csv` contains two data rows:
-
-```text
-id,name,color
-p1,Hairdryer DRY 2000,red
-p2,27-inch 4K Monitor 2700P,black
-```
-
-Its CSVW metadata file, `products.csv-metadata.json`, defines the subject IRI for each row and the predicates for its cells:
-
-```json
-{
-  "@context": "http://www.w3.org/ns/csvw",
-  "url": "products.csv",
-  "tableSchema": {
-    "aboutUrl": "https://example.org/products/{id}",
-    "columns": [
-      { "name": "id", "suppressOutput": true },
-      { "name": "name", "propertyUrl": "https://schema.org/name" },
-      { "name": "color", "propertyUrl": "https://schema.org/color" }
-    ]
-  }
-}
-```
-
-Using CSVW's minimal conversion mode, a producer groups the triples generated from each data row into one message. Serialized as a Turtle [=RDF Message Log=], the result is:
-
-```turtle
-VERSION "1.2-basic-messages"
-PREFIX schema: <https://schema.org/>
-
-# Message from the first data row
-<https://example.org/products/p1>
-    schema:name "Hairdryer DRY 2000" ;
-    schema:color "red" .
-MESSAGE
-# Message from the second data row
-<https://example.org/products/p2>
-    schema:name "27-inch 4K Monitor 2700P" ;
-    schema:color "black" .
-```
-
-The `id` column supplies the subject IRI without generating a separate triple. Each row contributes two triples, and the `MESSAGE` delimiter preserves the row boundary in the log. The header row and metadata describe how to interpret the data; they are not messages in this stream.
-
-</div>
-
-This example applies RDF Message boundaries to CSVW conversion output. CSVW itself does not define the `MESSAGE` delimiter. A consumer can process each row's RDF independently, without first collecting the RDF for the entire table.
-
-## SPARQL CONSTRUCT results ## {#sparql-construct-messages}
-
-<figure>
-<div class="example" highlight="sparql">
-```sparql
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX dbo: <http://dbpedia.org/ontology/>
-PREFIX dbp: <http://dbpedia.org/property/>
-CONSTRUCT {
-  ?company a dbo:Company ;
-       dbo:location ?location .
-  
-  ?location rdf:type dbo:Country ;
-            rdfs:label ?lname ;
-            dbp:populationCensus ?pop .
-} WHERE {
-    ?company dbo:location | dbo:locationCountry ?location .
-    
-    ?location rdf:type dbo:Country ;
-              rdfs:label ?lname ;
-              dbp:populationCensus | dbo:populationTotal ?pop .
-    
-    FILTER (LANG(?lname) = "en")
-} ORDER BY ?location LIMIT 10000
-```
-</div>
-<figcaption>If the query engine would support RDF Message Logs to indicate that groups of triples are part of a certain result, it would speed up clients that want to use the message as a meaningful concept.</figcaption>
-</figure>
-
-<!-- TODO: fix the example, the query times out currently -->
-
-The example (Test it using the [DBpedia SPARQL endpoint](https://dbpedia.org/sparql)) generates 10000 companies in countries and lists the population number of the country.
-Now imagine that a consumer wants to process the results of this SPARQL query, where each construct result is an [=RDF Message=].
-While the server could have grouped the quads for the consumer, the consumer will have to re-construct the BGP in the CONSTRUCT clause again on the client before it can proceed.
-The obvious solution here is to use an [=RDF Message Stream=].
-
-## RiverBench dataset distributions ## {#riverbench-dataset-distributions}
-
-Benchmark datasets in [RiverBench](https://w3id.org/riverbench/) are streams of RDF datasets, where each RDF dataset can be processed individually as an RDF Message. They represent real-world use cases of streaming RDF data.
-For example, the [officegraph dataset](https://w3id.org/riverbench/datasets/officegraph/dev) consists of almost 15 million RDF graphs with IoT measurements (see example below).
-
-<figure>
-<div class="example" highlight="turtle">
-```turtle
-PREFIX ic:    <https://interconnectproject.eu/example/>
-PREFIX om:    <http://www.wurvoc.org/vocabularies/om-1.8/>
-PREFIX saref: <https://saref.etsi.org/core/>
-PREFIX xsd:   <http://www.w3.org/2001/XMLSchema#>
-
-ic:property_R5_56__co2_
-        a       ic:CO2Level .
-
-ic:measurement_R5_56__co2__0
-        a                        saref:Measurement;
-        saref:hasTimestamp       "2022-02-28T23:59:00"^^xsd:dateTime;
-        saref:hasValue           "504"^^xsd:float;
-        saref:isMeasuredIn       om:partsPerMillion;
-        saref:relatesToProperty  ic:property_R5_56__co2_ .
-```
-</div>
-<figcaption>Example of an RDF Message in the officegraph dataset.</figcaption>
-</figure>
-
-To distribute this stream, TAR archives had previously been used, where each file in the archive had been an RDF Message in the stream.
-This was greatly improved by using an [=RDF Message Log=] serialization instead, as this allowed to save the entire stream into a single file, while still being able to reconstruct the individual messages again.
-Currently, [all datasets in RiverBench](https://w3id.org/riverbench/v/dev/datasets) are distributed as RDF Message Logs in the N-Triples/N-Quads formats (the "flat" distributions).
-
-As an alternative, [Jelly-RDF](https://w3id.org/jelly) distributions are also available, where the entire stream is serialized as a single `.jelly` file. In Jelly-RDF 1.2 files native RDF Message delimiters are available. In Jelly-RDF 1.1 and earlier, each [Jelly frame](https://w3id.org/jelly/1.1.x/user-guide/#stream-frames) corresponds to one RDF dataset.
-
-## Nanopublications ## {#nanopublications}
-
-A [Nanopublication](https://nanopub.net/) is a small RDF dataset that contains an assertion, its provenance, and publication information. Nanopublications are stored and exchanged by a network of services (registries and query endpoints). Exchanging each Nanopublication individually leads to significant overhead, due to repeated HTTP requests necessitated by the lack of a format for grouping multiple Nanopublications together. This issue was resolved by using [Jelly](https://w3id.org/jelly/) to serialize multiple Nanopublications into a single byte stream, where each Nanopublication corresponds to a [Jelly-RDF 1.1 frame](https://w3id.org/jelly/1.1.x/user-guide/#stream-frames).
-
-Using an [=RDF Message Log=] serialization to group multiple Nanopublications into a single file would also solve this problem, while still allowing each Nanopublication to be processed individually as an [=RDF Message=].
-
-
-<pre class=biblio>
-{
-  "mqtt-5": {
-    "authors": [
-      "Andrew Banks",
-      "Ed Briggs",
-      "Ken Borgendale",
-      "Rahul Gupta"
-    ],
-    "href": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html",
-    "title": "MQTT Version 5.0",
-    "status": "OASIS Standard",
-    "publisher": "OASIS",
-    "deliveredBy": [
-      "https://www.oasis-open.org/committees/mqtt/"
-    ]
-  }
-}
-</pre>
+Known [=RDF Message Stream Profiles=], such as [Linked Data Event Streams](https://w3id.org/ldes/specification) and [RDF Time Series Sources](https://w3id.org/tss/specification), are listed in the [primer](primer#known-profiles).
 
 <style>
 table { border-collapse: collapse }

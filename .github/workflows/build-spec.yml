@@ -8,6 +8,16 @@ on:
   workflow_dispatch:
 
 jobs:
+  validate-vocabularies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Turtle vocabularies
+        run: npx --yes --package turtle-validator ttl spec/profiles/tss.ttl
+
   build:
     runs-on: ubuntu-latest
 
@@ -20,8 +30,26 @@ jobs:
             destination: index.html
           - source: spec/messages.bs
             destination: spec/messages.html
+          - source: spec/primer.bs
+            destination: spec/primer.html
           - source: spec/messages-tests.bs
             destination: spec/messages-tests.html
+          - source: spec/serializations/turtle.bs
+            destination: spec/serializations/turtle.html
+          - source: spec/serializations/turtle-tests.bs
+            destination: spec/serializations/turtle-tests.html
+          - source: spec/serializations/ndjson-ld.bs
+            destination: spec/serializations/ndjson-ld.html
+          - source: spec/serializations/ndjson-ld-tests.bs
+            destination: spec/serializations/ndjson-ld-tests.html
+          - source: spec/serializations/yaml-ld.bs
+            destination: spec/serializations/yaml-ld.html
+          - source: spec/serializations/rdf-xml.bs
+            destination: spec/serializations/rdf-xml.html
+          - source: spec/serializations/rdf-xml-tests.bs
+            destination: spec/serializations/rdf-xml-tests.html
+          - source: spec/profiles/tss.bs
+            destination: spec/profiles/tss.html
 
     steps:
       - uses: actions/checkout@v3

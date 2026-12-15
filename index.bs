@@ -9,4 +9,13 @@ Abstract: List of specifications developed by the W3C RSP Community Group.
 
 # Specifications # {#specs}
 
-- [RDF Messages](https://w3c-cg.github.io/rsp/spec/messages) – defines the base concepts of RDF Messages, RDF Message Streams, and RDF Message Logs.
+- [RDF Messages Primer](https://w3c-cg.github.io/rsp/spec/primer) – an informative introduction to RDF Messages, with diagrams, examples, use cases, and pointers to RDF Message Stream Profiles.
+- [RDF Messages](https://w3c-cg.github.io/rsp/spec/messages) – extends RDF 1.2 Concepts with the abstract concepts of RDF Messages, RDF Message Streams, RDF Message Logs, and RDF Message Stream Profiles.
+- Serializations of RDF Message Logs:
+    - [N-Triples, N-Quads, Turtle, and TriG](https://w3c-cg.github.io/rsp/spec/serializations/turtle) ([tests](https://w3c-cg.github.io/rsp/spec/serializations/turtle-tests))
+    - [NDJSON-LD](https://w3c-cg.github.io/rsp/spec/serializations/ndjson-ld) ([tests](https://w3c-cg.github.io/rsp/spec/serializations/ndjson-ld-tests))
+    - [YAML-LD](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
+    - [RDF/XML](https://w3c-cg.github.io/rsp/spec/serializations/rdf-xml) ([tests](https://w3c-cg.github.io/rsp/spec/serializations/rdf-xml-tests))
+- RDF Message Stream Profiles:
+    - [RDF Time Series Sources](https://w3id.org/tss/specification) – connects RDF knowledge graphs to time series kept in RDF, JSON, CSV, Parquet, or Arrow ([vocabulary](https://w3id.org/tss#)).
+- [RDF Messages Tests](https://w3c-cg.github.io/rsp/spec/messages-tests) – general requirements for interoperability tests, with links to the test suites per serialization.

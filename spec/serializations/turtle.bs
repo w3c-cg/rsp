@@ -1,0 +1,205 @@
+<pre class='metadata'>
+Title: RDF Message Logs in N-Triples, N-Quads, Turtle, and TriG
+Shortname: RDF-M-TURTLE
+Level: 1
+Status: LD
+Default Biblio Status: snapshot
+Markup Shorthands: markdown yes
+URL: https://w3c-cg.github.io/rsp/spec/serializations/turtle
+Editor: Pieter Colpaert, IMEC https://knows.idlab.ugent.be, https://pietercolpaert.be
+Editor: Piotr Sowiński, NeverBlink https://www.neverblink.eu/, https://ostrzyciel.eu/
+Repository: https://github.com/w3c-cg/rsp
+Abstract: Serializing RDF Message Logs in N-Triples, N-Quads, Turtle, and TriG.
+</pre>
+
+<pre class=anchors>
+urlPrefix: https://w3c-cg.github.io/rsp/spec/messages; spec: RDF-M; type: dfn
+    text: RDF Message; url: #rdf-message
+    text: RDF Message Stream; url: #rdf-message-stream
+    text: RDF Message Log; url: #rdf-message-log
+    text: RDF Message Stream Producer; url: #rdf-message-stream-producer
+    text: RDF Message Stream Consumer; url: #rdf-message-stream-consumer
+</pre>
+
+<pre class=biblio>
+{
+  "RDF-M": {
+    "title": "RDF Messages",
+    "href": "https://w3c-cg.github.io/rsp/spec/messages",
+    "status": "Draft Community Group Report",
+    "publisher": "W3C RDF Stream Processing Community Group"
+  }
+}
+</pre>
+
+# Introduction # {#introduction}
+
+This specification defines how to serialize and parse [=RDF Message Logs=], as defined in RDF Messages [[!RDF-M]], in N-Triples, N-Quads, Turtle, and TriG.
+
+The companion document [RDF Message Logs in N-Triples, N-Quads, Turtle, and TriG: Tests](turtle-tests) defines interoperability tests for this serialization.
+
+We propose to extend the existing N-Triples, N-Quads, Turtle, and TriG formats to support RDF Messages. These extended formats are NOT backwards-compatible with existing parsers, as they require support for the new [[#message-delimiters]] syntax.
+
+# Version announcement # {#version-announcement}
+
+Concrete RDF syntaxes (e.g., [[!rdf12-turtle]]) are being revised in RDF 1.2 to support in-line version announcements. This allows for communicating to the parser which features of the syntax are used in the file.
+
+We extend this mechanism by adding three new version labels for RDF syntaxes that support RDF Messages (see [version labels](https://w3c-cg.github.io/rsp/spec/messages#version-labels) in [[!RDF-M]]). If a parser encounters a version label with the "-messages" suffix, it should expect the file to contain `MESSAGE` directives. Therefore, if the parser does not support RDF Messages, it should reject the file as invalid.
+
+In N-Triples ([[!rdf12-n-triples]]) and N-Quads ([[!rdf12-n-quads]]), the version announcement has one legal form (`VERSION`):
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+<http://example.org/spiderman> <http://example.org/enemyOf> <http://example.org/green-goblin> .
+```
+</div>
+
+In Turtle ([[!rdf12-turtle]]) and TriG ([[!rdf12-trig]]), the version announcement can be done in the same manner:
+
+<div class="example">
+```turtle
+VERSION "1.2-basic-messages"
+PREFIX ex: <http://example.org/>
+ex:spiderman ex:enemyOf ex:green-goblin .
+```
+</div>
+
+Or, alternatively, with the old-style `@version` directive:
+
+<div class="example">
+```turtle
+@version "1.1-messages" .
+@prefix ex: <http://example.org/> .
+ex:spiderman ex:enemyOf ex:green-goblin .
+```
+</div>
+
+# Message delimiters # {#message-delimiters}
+
+When the version label of the document being parsed has the "-messages" suffix, the parser MUST:
+
+ 1. Consider every triple or quad in the document as part of an [=RDF Message=].
+ 2. Triples or quads are added to the current message as long as no delimiter or EOF has been encountered.
+ 3. When a delimiter is encountered, the current [=RDF Message=] is finalized. The next message is opened only if a triple, quad, or another delimiter is encountered after the current delimiter.
+ 4. If a delimiter is encountered before any triple or quad in the document, the first message is empty.
+ 5. When the end of the file is reached, the current [=RDF Message=] is finalized, if one is open.
+
+Note: A trailing delimiter immediately followed by EOF does not create an additional empty message.
+
+Note: A dedicated message delimiter syntax is required because comments are ignored by RDF parsers and therefore cannot reliably delimit messages. Also, each message may have its own implicit context or profile, and blank node scoping is defined per message. A new syntax makes these message-level semantics explicit and avoids accidental cross-message assertions or blank node collisions.
+
+For N-Triples and N-Quads, the `directive` grammar production is extended as follows:
+
+```ebnf
+directive        ::= versionDirective | messageDirective
+messageDirective ::= 'MESSAGE'
+```
+
+`messageDirective` is a message delimiter.
+
+For example, this is an N-Triples file with two messages:
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
+<http://example.org/message_1> <http://example.org/hasNumber> "1" .
+MESSAGE
+<http://example.org/message_2> <http://example.org/hasValue> "Goodbye, world!" .
+```
+</div>
+
+This is a file with one empty message followed by one message with two triples:
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+MESSAGE
+<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
+<http://example.org/message_1> <http://example.org/hasNumber> "2" .
+```
+</div>
+
+And this is a file with only one message with one triple:
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
+MESSAGE
+```
+</div>
+
+Finally, this is a file with one message with one triple, followed by two empty messages:
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+<http://example.org/message_1> <http://example.org/hasValue> "Hello, world!" .
+MESSAGE
+MESSAGE
+MESSAGE # last delimiter ignored, as it is not followed by statements or delimiters
+```
+</div>
+
+For Turtle and TriG, the `directive` grammar production is extended as follows:
+
+```ebnf
+directive     ::= prefixID | base | version | message
+                  | sparqlPrefix | sparqlBase | sparqlVersion | sparqlMessage
+message       ::= '@message' '.'
+sparqlMessage ::= 'MESSAGE'
+```
+
+For example, this is a TriG file with two messages:
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+PREFIX ex: <http://example.org/>
+ex:message_1 {
+  ex:person ex:says "Hello, world!" ;
+}
+ex:message_1 ex:hasNumber 1 .
+MESSAGE
+ex:message_2 {
+  ex:person ex:says "Goodbye, world!" ;
+}
+ex:message_2 ex:hasNumber 2 .
+MESSAGE
+```
+</div>
+
+And this is a Turtle file with two messages in the old-style syntax:
+
+<div class="example">
+```turtle
+@version "1.2-messages" .
+@prefix ex: <http://example.org/> .
+ex:person ex:says "Hello, world!" .
+@message .
+ex:person ex:says "Goodbye, world!" .
+```
+</div>
+
+Note: Because blank node identifiers are scoped to the message they occur in, the same blank node identifier can be used in different messages without causing collisions. Typically parsers that insert triples/quads into an RDF store remap blank node identifiers from the parsed file to internal identifiers. To implement RDF Messages, parsers should reset their blank node identifier mapping when a message delimiter is encountered, so that the same blank node identifier can be reused in the next message in the log without causing collisions.
+
+# Repeated PREFIX and BASE directives # {#prefixes-and-base-iris}
+
+Repated `PREFIX` and `BASE` directives are allowed in Turtle and TriG RDF Message Logs – see [Example 12 in RDF 1.2 Turtle](https://www.w3.org/TR/rdf12-turtle/#ex-turtle-abbreviations). If, for example, `PREFIX ex:` is defined in the document, and then later `PREFIX ex:` is defined again with a different IRI, the second definition will override the first one for the rest of the document.
+
+Similarly, repeated `PREFIX` and `BASE` directives are allowed in RDF Message Logs, making it possible to easily concatenate Turtle / TriG files into RDF Message Logs.
+
+In this example, the first message uses the `ex:` prefix to refer to `http://example.org/`, while the second message uses the same prefix to refer to `http://different-iri.org/`:
+
+<div class="example">
+```turtle
+VERSION "1.2-messages"
+PREFIX ex: <http://example.org/>
+ex:person ex:says "Hello, world!" .
+MESSAGE
+PREFIX ex: <http://different-iri.org/>
+ex:person ex:says "Goodbye, world!" .
+```
+</div>
