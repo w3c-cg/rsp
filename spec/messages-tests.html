@@ -1490,8 +1490,12 @@ Possible extra rowspan handling
 </style>
   <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
   <link href="https://w3c-cg.github.io/rsp/spec/messages-tests" rel="canonical">
-  <meta content="244e2fc0fc7734a048b2434b696d990d0b4cfd41" name="revision">
+  <meta content="b524d06af7ca3f857854e763c9b7f9f708bd1ea8" name="revision">
   <meta content="dark light" name="color-scheme">
+<style>
+table { border-collapse: collapse }
+table.simple td, table th { border: 1px solid #444; padding: 0.2em 0.5em; }
+</style>
 <style>/* Boilerplate: style-autolinks */
 .css.css, .property.property, .descriptor.descriptor {
     color: var(--a-normal-text);
@@ -1897,165 +1901,21 @@ a.self-link::before            { content: "¶"; }
 .heading > a.self-link::before { content: "§"; }
 dfn > a.self-link::before      { content: "#"; }
 </style>
-<style>/* Boilerplate: style-syntax-highlighting */
-code.highlight { padding: .1em; border-radius: .3em; }
-pre.highlight, pre > code.highlight { display: block; padding: 1em; margin: .5em 0; overflow: auto; border-radius: 0; }
-
-.highlight:not(.idl) { background: rgba(0, 0, 0, .03); }
-c-[a] { color: #990055 } /* Keyword.Declaration */
-c-[b] { color: #990055 } /* Keyword.Type */
-c-[c] { color: #708090 } /* Comment */
-c-[d] { color: #708090 } /* Comment.Multiline */
-c-[e] { color: #0077aa } /* Name.Attribute */
-c-[f] { color: #669900 } /* Name.Tag */
-c-[g] { color: #222222 } /* Name.Variable */
-c-[k] { color: #990055 } /* Keyword */
-c-[l] { color: #000000 } /* Literal */
-c-[m] { color: #000000 } /* Literal.Number */
-c-[n] { color: #0077aa } /* Name */
-c-[o] { color: #999999 } /* Operator */
-c-[p] { color: #999999 } /* Punctuation */
-c-[s] { color: #a67f59 } /* Literal.String */
-c-[t] { color: #a67f59 } /* Literal.String.Single */
-c-[u] { color: #a67f59 } /* Literal.String.Double */
-c-[cp] { color: #708090 } /* Comment.Preproc */
-c-[c1] { color: #708090 } /* Comment.Single */
-c-[cs] { color: #708090 } /* Comment.Special */
-c-[kc] { color: #990055 } /* Keyword.Constant */
-c-[kn] { color: #990055 } /* Keyword.Namespace */
-c-[kp] { color: #990055 } /* Keyword.Pseudo */
-c-[kr] { color: #990055 } /* Keyword.Reserved */
-c-[ld] { color: #000000 } /* Literal.Date */
-c-[nc] { color: #0077aa } /* Name.Class */
-c-[no] { color: #0077aa } /* Name.Constant */
-c-[nd] { color: #0077aa } /* Name.Decorator */
-c-[ni] { color: #0077aa } /* Name.Entity */
-c-[ne] { color: #0077aa } /* Name.Exception */
-c-[nf] { color: #0077aa } /* Name.Function */
-c-[nl] { color: #0077aa } /* Name.Label */
-c-[nn] { color: #0077aa } /* Name.Namespace */
-c-[py] { color: #0077aa } /* Name.Property */
-c-[ow] { color: #999999 } /* Operator.Word */
-c-[mb] { color: #000000 } /* Literal.Number.Bin */
-c-[mf] { color: #000000 } /* Literal.Number.Float */
-c-[mh] { color: #000000 } /* Literal.Number.Hex */
-c-[mi] { color: #000000 } /* Literal.Number.Integer */
-c-[mo] { color: #000000 } /* Literal.Number.Oct */
-c-[sb] { color: #a67f59 } /* Literal.String.Backtick */
-c-[sc] { color: #a67f59 } /* Literal.String.Char */
-c-[sd] { color: #a67f59 } /* Literal.String.Doc */
-c-[se] { color: #a67f59 } /* Literal.String.Escape */
-c-[sh] { color: #a67f59 } /* Literal.String.Heredoc */
-c-[si] { color: #a67f59 } /* Literal.String.Interpol */
-c-[sx] { color: #a67f59 } /* Literal.String.Other */
-c-[sr] { color: #a67f59 } /* Literal.String.Regex */
-c-[ss] { color: #a67f59 } /* Literal.String.Symbol */
-c-[vc] { color: #0077aa } /* Name.Variable.Class */
-c-[vg] { color: #0077aa } /* Name.Variable.Global */
-c-[vi] { color: #0077aa } /* Name.Variable.Instance */
-c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
-
-@media (prefers-color-scheme: dark) {
-    .highlight:not(.idl) { background: rgba(255, 255, 255, .05); }
-
-    c-[a] { color: #d33682 } /* Keyword.Declaration */
-    c-[b] { color: #d33682 } /* Keyword.Type */
-    c-[c] { color: #2aa198 } /* Comment */
-    c-[d] { color: #2aa198 } /* Comment.Multiline */
-    c-[e] { color: #268bd2 } /* Name.Attribute */
-    c-[f] { color: #b58900 } /* Name.Tag */
-    c-[g] { color: #cb4b16 } /* Name.Variable */
-    c-[k] { color: #d33682 } /* Keyword */
-    c-[l] { color: #657b83 } /* Literal */
-    c-[m] { color: #657b83 } /* Literal.Number */
-    c-[n] { color: #268bd2 } /* Name */
-    c-[o] { color: #657b83 } /* Operator */
-    c-[p] { color: #657b83 } /* Punctuation */
-    c-[s] { color: #6c71c4 } /* Literal.String */
-    c-[t] { color: #6c71c4 } /* Literal.String.Single */
-    c-[u] { color: #6c71c4 } /* Literal.String.Double */
-    c-[ch] { color: #2aa198 } /* Comment.Hashbang */
-    c-[cp] { color: #2aa198 } /* Comment.Preproc */
-    c-[cpf] { color: #2aa198 } /* Comment.PreprocFile */
-    c-[c1] { color: #2aa198 } /* Comment.Single */
-    c-[cs] { color: #2aa198 } /* Comment.Special */
-    c-[kc] { color: #d33682 } /* Keyword.Constant */
-    c-[kn] { color: #d33682 } /* Keyword.Namespace */
-    c-[kp] { color: #d33682 } /* Keyword.Pseudo */
-    c-[kr] { color: #d33682 } /* Keyword.Reserved */
-    c-[ld] { color: #657b83 } /* Literal.Date */
-    c-[nc] { color: #268bd2 } /* Name.Class */
-    c-[no] { color: #268bd2 } /* Name.Constant */
-    c-[nd] { color: #268bd2 } /* Name.Decorator */
-    c-[ni] { color: #268bd2 } /* Name.Entity */
-    c-[ne] { color: #268bd2 } /* Name.Exception */
-    c-[nf] { color: #268bd2 } /* Name.Function */
-    c-[nl] { color: #268bd2 } /* Name.Label */
-    c-[nn] { color: #268bd2 } /* Name.Namespace */
-    c-[py] { color: #268bd2 } /* Name.Property */
-    c-[ow] { color: #657b83 } /* Operator.Word */
-    c-[mb] { color: #657b83 } /* Literal.Number.Bin */
-    c-[mf] { color: #657b83 } /* Literal.Number.Float */
-    c-[mh] { color: #657b83 } /* Literal.Number.Hex */
-    c-[mi] { color: #657b83 } /* Literal.Number.Integer */
-    c-[mo] { color: #657b83 } /* Literal.Number.Oct */
-    c-[sa] { color: #6c71c4 } /* Literal.String.Affix */
-    c-[sb] { color: #6c71c4 } /* Literal.String.Backtick */
-    c-[sc] { color: #6c71c4 } /* Literal.String.Char */
-    c-[dl] { color: #6c71c4 } /* Literal.String.Delimiter */
-    c-[sd] { color: #6c71c4 } /* Literal.String.Doc */
-    c-[se] { color: #6c71c4 } /* Literal.String.Escape */
-    c-[sh] { color: #6c71c4 } /* Literal.String.Heredoc */
-    c-[si] { color: #6c71c4 } /* Literal.String.Interpol */
-    c-[sx] { color: #6c71c4 } /* Literal.String.Other */
-    c-[sr] { color: #6c71c4 } /* Literal.String.Regex */
-    c-[ss] { color: #6c71c4 } /* Literal.String.Symbol */
-    c-[fm] { color: #268bd2 } /* Name.Function.Magic */
-    c-[vc] { color: #cb4b16 } /* Name.Variable.Class */
-    c-[vg] { color: #cb4b16 } /* Name.Variable.Global */
-    c-[vi] { color: #cb4b16 } /* Name.Variable.Instance */
-    c-[vm] { color: #cb4b16 } /* Name.Variable.Magic */
-    c-[il] { color: #657b83 } /* Literal.Number.Integer.Long */
-}
-
-@media print {
-    /* Darken colors for print that would otherwise print too faintly */
-    c-[c]  { color: #555555 } /* Comment */
-    c-[d]  { color: #555555 } /* Comment.Multiline */
-    c-[cp] { color: #555555 } /* Comment.Preproc */
-    c-[c1] { color: #555555 } /* Comment.Single */
-    c-[cs] { color: #555555 } /* Comment.Special */
-    c-[o]  { color: #222222 } /* Operator */
-    c-[p]  { color: #222222 } /* Punctuation */
-    c-[ow] { color: #222222 } /* Operator.Word */
-    c-[s]  { color: #664400 } /* Literal.String */
-    c-[t]  { color: #664400 } /* Literal.String.Single */
-    c-[u]  { color: #664400 } /* Literal.String.Double */
-    c-[sb] { color: #664400 } /* Literal.String.Backtick */
-    c-[sc] { color: #664400 } /* Literal.String.Char */
-    c-[sd] { color: #664400 } /* Literal.String.Doc */
-    c-[se] { color: #664400 } /* Literal.String.Escape */
-    c-[sh] { color: #664400 } /* Literal.String.Heredoc */
-    c-[si] { color: #664400 } /* Literal.String.Interpol */
-    c-[sx] { color: #664400 } /* Literal.String.Other */
-    c-[sr] { color: #664400 } /* Literal.String.Regex */
-    c-[ss] { color: #664400 } /* Literal.String.Symbol */
-}
-</style>
  <body class="h-entry">
   <div class="head">
    <p data-fill-with="logo"></p>
    <h1 class="no-ref p-name" id="title">RDF Messages Tests</h1>
    <h2 class="heading no-num no-ref no-toc settled" id="profile-and-date"><span class="content">Living Document,
-    <time class="dt-updated" datetime="2026-12-11">11 December 2026</time></span></h2>
+    <time class="dt-updated" datetime="2026-12-15">15 December 2026</time></span></h2>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>This version:
      <dd><a class="u-url" href="https://w3c-cg.github.io/rsp/spec/messages-tests">https://w3c-cg.github.io/rsp/spec/messages-tests</a>
      <dt>Issue Tracking:
      <dd><a href="https://github.com/w3c-cg/rsp/issues/">GitHub</a>
+     <dd><a href="#issues-index">Inline In Spec</a>
      <dt class="editor">Editors:
-     <dd class="editor h-card p-author vcard"><a class="fn p-name u-url url" href="https://pietercolpaert.be">Pieter Colpaert</a>
+     <dd class="editor h-card p-author vcard"><a class="fn p-name u-url url" href="https://pietercolpaert.be">Pieter Colpaert</a> (<a class="org p-org" href="https://knows.idlab.ugent.be">IMEC</a>)
      <dd class="editor h-card p-author vcard"><a class="fn p-name u-url url" href="https://ostrzyciel.eu/">Piotr Sowiński</a> (<a class="org p-org" href="https://www.neverblink.eu/">NeverBlink</a>)
     </dl>
    </div>
@@ -2063,7 +1923,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
    <p class="copyright" data-fill-with="copyright"><a href="http://creativecommons.org/publicdomain/zero/1.0/" rel="license"><img alt="CC0" height="15" src="https://licensebuttons.net/p/zero/1.0/80x15.png" width="80"></a>
 To the extent possible under law, the editors have waived all copyright
 and related or neighboring rights to this work.
-In addition, as of 11 December 2026,
+In addition, as of 15 December 2026,
 the editors have made this specification available under the
 <a href="https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0" rel="license">Open Web Foundation Agreement Version 1.0</a>,
 which is available at https://www.openwebfoundation.org/the-agreements/the-owf-1-0-agreements-granted-claims/owfa-1-0.
@@ -2079,60 +1939,8 @@ Parts of this work may be from another specification document.  If so, those par
   <nav data-fill-with="table-of-contents" id="toc">
    <h2 class="no-num no-ref no-toc" id="contents">Table of Contents</h2>
    <ol class="toc">
-    <li>
-     <a href="#rdf-messages-interoperability-tests"><span class="secno">1</span> <span class="content">RDF Messages Interoperability Tests</span></a>
-     <ol class="toc">
-      <li>
-       <a href="#parsing-tests-turtle-trig-n-triples-n-quads"><span class="secno">1.1</span> <span class="content">Parsing Tests for Turtle, TriG, N-Triples, and N-Quads</span></a>
-       <ol class="toc">
-        <li><a href="#single-message-without-delimiter"><span class="secno">1.1.1</span> <span class="content">Single Message Without Delimiter</span></a>
-        <li><a href="#two-messages-with-message"><span class="secno">1.1.2</span> <span class="content">Two Messages With <code>MESSAGE</code></span></a>
-        <li><a href="#two-messages-with-at-message"><span class="secno">1.1.3</span> <span class="content">Two Messages With <code>@message .</code></span></a>
-        <li><a href="#empty-first-message"><span class="secno">1.1.4</span> <span class="content">Empty First Message</span></a>
-        <li><a href="#empty-message-between-non-empty-messages"><span class="secno">1.1.5</span> <span class="content">Empty Message Between Non-Empty Messages</span></a>
-        <li><a href="#final-delimiter-does-not-create-extra-empty-message"><span class="secno">1.1.6</span> <span class="content">Final Delimiter Does Not Create Extra Empty Message</span></a>
-        <li><a href="#n-quads-messages-preserve-graph-names"><span class="secno">1.1.7</span> <span class="content">N-Quads Messages Preserve Graph Names</span></a>
-        <li><a href="#message-with-default-graph-and-named-graph-quads"><span class="secno">1.1.8</span> <span class="content">Message With Default Graph And Named Graph Quads</span></a>
-        <li><a href="#blank-node-labels-are-scoped-per-message"><span class="secno">1.1.9</span> <span class="content">Blank Node Labels Are Scoped Per Message</span></a>
-        <li><a href="#repeated-prefixes-across-messages"><span class="secno">1.1.10</span> <span class="content">Repeated Prefixes Across Messages</span></a>
-        <li><a href="#message-boundary-after-a-graph-block"><span class="secno">1.1.11</span> <span class="content">Message Boundary After A Graph Block</span></a>
-       </ol>
-      <li>
-       <a href="#parsing-tests-json-ld-message-logs"><span class="secno">1.2</span> <span class="content">Parsing Tests for NDJSON-LD</span></a>
-       <ol class="toc">
-        <li><a href="#context-message-followed-by-data-message"><span class="secno">1.2.1</span> <span class="content">Context Message Followed By Data Message</span></a>
-        <li><a href="#empty-message-does-not-change-active-context"><span class="secno">1.2.2</span> <span class="content">Empty Message Does Not Change Active Context</span></a>
-        <li><a href="#context-switch-applies-to-subsequent-data-messages"><span class="secno">1.2.3</span> <span class="content">Context Switch Applies To Subsequent Data Messages</span></a>
-        <li><a href="#data-message-context-is-combined-with-active-context"><span class="secno">1.2.4</span> <span class="content">Data Message With Local <code>@context</code> Is Wrapped With Active Context</span></a>
-        <li><a href="#data-message-without-prior-context-is-allowed"><span class="secno">1.2.5</span> <span class="content">Data Message Without Prior Context Is Allowed</span></a>
-       </ol>
-      <li>
-       <a href="#parsing-tests-rdf-xml"><span class="secno">1.3</span> <span class="content">Parsing Tests for RDF/XML</span></a>
-       <ol class="toc">
-        <li><a href="#rdf-xml-two-messages"><span class="secno">1.3.1</span> <span class="content">Two Messages</span></a>
-        <li><a href="#rdf-xml-empty-log"><span class="secno">1.3.2</span> <span class="content">Empty Log</span></a>
-        <li><a href="#rdf-xml-empty-message"><span class="secno">1.3.3</span> <span class="content">Empty Message Between Non-Empty Messages</span></a>
-        <li><a href="#rdf-xml-blank-nodes-scoped-per-message"><span class="secno">1.3.4</span> <span class="content">Blank Node Identifiers Are Scoped Per Message</span></a>
-        <li><a href="#rdf-xml-blank-node-reused-within-message"><span class="secno">1.3.5</span> <span class="content">Blank Node Identifier Reused Within One Message</span></a>
-        <li><a href="#rdf-xml-namespaces-inherited"><span class="secno">1.3.6</span> <span class="content">Namespaces Declared On The Log Element</span></a>
-        <li><a href="#rdf-xml-base-inherited"><span class="secno">1.3.7</span> <span class="content">Base IRI Declared On The Log Element</span></a>
-        <li><a href="#rdf-xml-lang-inherited"><span class="secno">1.3.8</span> <span class="content">Language Tag Declared On The Log Element</span></a>
-        <li><a href="#rdf-xml-comments-between-messages"><span class="secno">1.3.9</span> <span class="content">Comments And Processing Instructions Between Messages Are Ignored</span></a>
-        <li><a href="#rdf-xml-multiline-literal"><span class="secno">1.3.10</span> <span class="content">Multiline Literal</span></a>
-       </ol>
-      <li><a href="#serialization-tests-turtle-trig-n-triples-n-quads"><span class="secno">1.4</span> <span class="content">Serialization Tests for Turtle, TriG, N-Triples, and N-Quads</span></a>
-      <li>
-       <a href="#error-tests"><span class="secno">1.5</span> <span class="content">Error Tests</span></a>
-       <ol class="toc">
-        <li><a href="#message-delimiter-without-message-support"><span class="secno">1.5.1</span> <span class="content">Message Delimiter Without Message Support</span></a>
-        <li><a href="#at-message-without-trailing-dot"><span class="secno">1.5.2</span> <span class="content"><code>@message</code> Without Trailing Dot</span></a>
-        <li><a href="#message-delimiter-inside-an-open-graph-block"><span class="secno">1.5.3</span> <span class="content">Message Delimiter Inside An Open Graph Block</span></a>
-        <li><a href="#rdf-xml-wrong-root-element"><span class="secno">1.5.4</span> <span class="content">RDF/XML Root Element Is Not <code>rdfm:MessageLog</code></span></a>
-        <li><a href="#rdf-xml-node-element-in-log"><span class="secno">1.5.5</span> <span class="content">RDF/XML Node Element Directly Inside <code>rdfm:MessageLog</code></span></a>
-        <li><a href="#rdf-xml-text-between-messages"><span class="secno">1.5.6</span> <span class="content">RDF/XML Text Between Messages</span></a>
-        <li><a href="#rdf-xml-log-without-message-support"><span class="secno">1.5.7</span> <span class="content">RDF/XML Log Read By A Parser Without Message Support</span></a>
-       </ol>
-     </ol>
+    <li><a href="#rdf-messages-interoperability-tests"><span class="secno">1</span> <span class="content">RDF Messages Interoperability Tests</span></a>
+    <li><a href="#test-suites"><span class="secno">2</span> <span class="content">Test suites per serialization</span></a>
     <li><a href="#conformance"><span class="secno"></span> <span class="content">
     Conformance</span></a>
     <li>
@@ -2140,6 +1948,7 @@ Parts of this work may be from another specification document.  If so, those par
      <ol class="toc">
       <li><a href="#normative"><span class="secno"></span> <span class="content">Normative References</span></a>
      </ol>
+    <li><a href="#issues-index"><span class="secno"></span> <span class="content">Issues Index</span></a>
    </ol>
   </nav>
   <main>
@@ -2149,597 +1958,34 @@ Parts of this work may be from another specification document.  If so, those par
    <p>An RDF Message Log parser MUST expose a message-level interface that emits one RDF Dataset per completed message.</p>
    <p>A message is completed when a message delimiter or the end of the input is encountered. Empty messages MUST be preserved when they occur before the first triple or quad, or between two delimiters. A trailing delimiter after a non-empty message MUST finalize that message and MUST not by itself create an additional empty trailing message.</p>
    <p>Blank node identifiers in RDF Message Logs MUST be scoped to the message in which they occur. Therefore, if the same blank node label appears in two different messages in the same input stream, the parser MUST produce two distinct blank nodes. This requirement applies even when the entire RDF Message Log is parsed from one continuous input string or stream by one parser instance.</p>
-   <p>Message delimiters are message-level syntax. They MUST only occur where the underlying RDF syntax permits directives or top-level statements, and MUST not occur inside an open graph block. A delimiter encountered inside a graph block MUST be a parse error.</p>
-   <p>Serializers should produce RDF Message Logs that round-trip to the same message sequence and the same quads per message. Conformance tests should not require a serializer to choose a specific delimiter spelling when more than one delimiter spelling is supported by the target syntax.</p>
-   <h3 class="heading settled" data-level="1.1" id="parsing-tests-turtle-trig-n-triples-n-quads"><span class="secno">1.1. </span><span class="content">Parsing Tests for Turtle, TriG, N-Triples, and N-Quads</span><a class="self-link" href="#parsing-tests-turtle-trig-n-triples-n-quads"></a></h3>
-   <h4 class="heading settled" data-level="1.1.1" id="single-message-without-delimiter"><span class="secno">1.1.1. </span><span class="content">Single Message Without Delimiter</span><a class="self-link" href="#single-message-without-delimiter"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/s1></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o1></c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.2" id="two-messages-with-message"><span class="secno">1.1.2. </span><span class="content">Two Messages With <code>MESSAGE</code></span><a class="self-link" href="#two-messages-with-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/s1></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o1></c-> <c- p>.</c->
-MESSAGE
-<c- g>&lt;http://example.org/s2></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o2></c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.3" id="two-messages-with-at-message"><span class="secno">1.1.3. </span><span class="content">Two Messages With <code>@message .</code></span><a class="self-link" href="#two-messages-with-at-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">@version <c- s>"1.2-messages"</c-> <c- p>.</c->
-<c- k>@prefix</c-> <c- nn>ex:</c-> <c- g>&lt;http://example.org/></c-> <c- p>.</c->
-
-<c- nn>ex</c-><c- p>:</c-><c- f>s1</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o1</c-> <c- p>.</c->
-@message <c- p>.</c->
-<c- nn>ex</c-><c- p>:</c-><c- f>s2</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o2</c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.4" id="empty-first-message"><span class="secno">1.1.4. </span><span class="content">Empty First Message</span><a class="self-link" href="#empty-first-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-MESSAGE
-<c- g>&lt;http://example.org/s1></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o1></c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  empty
-
-Message 2:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.5" id="empty-message-between-non-empty-messages"><span class="secno">1.1.5. </span><span class="content">Empty Message Between Non-Empty Messages</span><a class="self-link" href="#empty-message-between-non-empty-messages"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/s1></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o1></c-> <c- p>.</c->
-MESSAGE
-MESSAGE
-<c- g>&lt;http://example.org/s2></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o2></c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  empty
-
-Message 3:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.6" id="final-delimiter-does-not-create-extra-empty-message"><span class="secno">1.1.6. </span><span class="content">Final Delimiter Does Not Create Extra Empty Message</span><a class="self-link" href="#final-delimiter-does-not-create-extra-empty-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/s1></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o1></c-> <c- p>.</c->
-MESSAGE
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.7" id="n-quads-messages-preserve-graph-names"><span class="secno">1.1.7. </span><span class="content">N-Quads Messages Preserve Graph Names</span><a class="self-link" href="#n-quads-messages-preserve-graph-names"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-text">VERSION "1.2-messages"
-&lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> &lt;http://example.org/g1> .
-MESSAGE
-&lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> &lt;http://example.org/g2> .
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> &lt;http://example.org/g1> .
-
-Message 2:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> &lt;http://example.org/g2> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.8" id="message-with-default-graph-and-named-graph-quads"><span class="secno">1.1.8. </span><span class="content">Message With Default Graph And Named Graph Quads</span><a class="self-link" href="#message-with-default-graph-and-named-graph-quads"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- k>PREFIX</c-> <c- nn>ex:</c-> <c- g>&lt;http://example.org/></c->
-
-<c- nn>ex</c-><c- p>:</c-><c- f>s1</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o1</c-> <c- p>.</c->
-<c- nn>ex</c-><c- p>:</c-><c- f>g</c-> <c- p>{</c->
-  <c- nn>ex</c-><c- p>:</c-><c- f>s2</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o2</c-> <c- p>.</c->
-  <c- nn>ex</c-><c- p>:</c-><c- f>s3</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o3</c-> <c- p>.</c->
-<c- p>}</c->
-MESSAGE
-<c- nn>ex</c-><c- p>:</c-><c- f>s4</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o4</c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> &lt;http://example.org/g> .
-  &lt;http://example.org/s3> &lt;http://example.org/p> &lt;http://example.org/o3> &lt;http://example.org/g> .
-
-Message 2:
-  &lt;http://example.org/s4> &lt;http://example.org/p> &lt;http://example.org/o4> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.9" id="blank-node-labels-are-scoped-per-message"><span class="secno">1.1.9. </span><span class="content">Blank Node Labels Are Scoped Per Message</span><a class="self-link" href="#blank-node-labels-are-scoped-per-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- nn>_</c-><c- p>:</c-><c- f>b0</c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o1></c-> <c- p>.</c->
-MESSAGE
-<c- nn>_</c-><c- p>:</c-><c- f>b0</c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o2></c-> <c- p>.</c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Message 1 contains one quad whose subject is a blank node.
-Message 2 contains one quad whose subject is a blank node.
-The two blank nodes must not be the same RDF term.
-</pre>
-   <p>This test must be performed on one continuous input string or stream, not by creating two independent parser instances.</p>
-   <h4 class="heading settled" data-level="1.1.10" id="repeated-prefixes-across-messages"><span class="secno">1.1.10. </span><span class="content">Repeated Prefixes Across Messages</span><a class="self-link" href="#repeated-prefixes-across-messages"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- k>PREFIX</c-> <c- nn>ex:</c-> <c- g>&lt;http://example.org/one/></c->
-<c- nn>ex</c-><c- p>:</c-><c- f>s</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o</c-> <c- p>.</c->
-MESSAGE
-<c- k>PREFIX</c-> <c- nn>ex:</c-> <c- g>&lt;http://example.org/two/></c->
-<c- nn>ex</c-><c- p>:</c-><c- f>s</c-> <c- nn>ex</c-><c- p>:</c-><c- f>p</c-> <c- nn>ex</c-><c- p>:</c-><c- f>o</c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/one/s> &lt;http://example.org/one/p> &lt;http://example.org/one/o> .
-
-Message 2:
-  &lt;http://example.org/two/s> &lt;http://example.org/two/p> &lt;http://example.org/two/o> .
-</pre>
-   <h4 class="heading settled" data-level="1.1.11" id="message-boundary-after-a-graph-block"><span class="secno">1.1.11. </span><span class="content">Message Boundary After A Graph Block</span><a class="self-link" href="#message-boundary-after-a-graph-block"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/g></c-> <c- p>{</c->
-  <c- g>&lt;http://example.org/a></c-> <c- g>&lt;http://example.org/b></c-> <c- g>&lt;http://example.org/c></c-> <c- p>.</c->
-<c- p>}</c->
-MESSAGE
-<c- g>&lt;http://example.org/d></c-> <c- g>&lt;http://example.org/e></c-> <c- g>&lt;http://example.org/f></c-> <c- p>.</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/a> &lt;http://example.org/b> &lt;http://example.org/c> &lt;http://example.org/g> .
-
-Message 2:
-  &lt;http://example.org/d> &lt;http://example.org/e> &lt;http://example.org/f> .
-</pre>
-   <h3 class="heading settled" data-level="1.2" id="parsing-tests-json-ld-message-logs"><span class="secno">1.2. </span><span class="content">Parsing Tests for NDJSON-LD</span><a class="self-link" href="#parsing-tests-json-ld-message-logs"></a></h3>
-   <p>In these tests, each input line is one JSON object. Context messages update parser state but do not emit RDF messages. A parser maintains an active context that is updated by context messages.</p>
-   <h4 class="heading settled" data-level="1.2.1" id="context-message-followed-by-data-message"><span class="secno">1.2.1. </span><span class="content">Context Message Followed By Data Message</span><a class="self-link" href="#context-message-followed-by-data-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-json"><c- p>{</c-><c- f>"@context"</c-><c- p>:</c-> <c- u>"https://schema.org/"</c-><c- p>}</c->
-<c- p>{</c-><c- f>"@type"</c-><c- p>:</c-> <c- u>"Product"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"Hairdryer DRY 2000"</c-><c- p>,</c-> <c- f>"color"</c-><c- p>:</c-> <c- u>"red"</c-><c- p>}</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  RDF dataset obtained by interpreting the second JSON object with @context = "https://schema.org/".
-</pre>
-   <h4 class="heading settled" data-level="1.2.2" id="empty-message-does-not-change-active-context"><span class="secno">1.2.2. </span><span class="content">Empty Message Does Not Change Active Context</span><a class="self-link" href="#empty-message-does-not-change-active-context"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-json"><c- p>{</c-><c- f>"@context"</c-><c- p>:</c-> <c- u>"https://schema.org/"</c-><c- p>}</c->
-<c- p>{}</c->
-<c- p>{</c-><c- f>"@type"</c-><c- p>:</c-> <c- u>"Product"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"27-inch 4K Monitor 2700P"</c-><c- p>,</c-> <c- f>"color"</c-><c- p>:</c-> <c- u>"black"</c-><c- p>}</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  empty
-
-Message 2:
-  RDF dataset obtained by interpreting the third JSON object with @context = "https://schema.org/".
-</pre>
-   <h4 class="heading settled" data-level="1.2.3" id="context-switch-applies-to-subsequent-data-messages"><span class="secno">1.2.3. </span><span class="content">Context Switch Applies To Subsequent Data Messages</span><a class="self-link" href="#context-switch-applies-to-subsequent-data-messages"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-json"><c- p>{</c-><c- f>"@context"</c-><c- p>:</c-> <c- u>"https://schema.org/"</c-><c- p>}</c->
-<c- p>{</c-><c- f>"@type"</c-><c- p>:</c-> <c- u>"Product"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"Hairdryer DRY 2000"</c-><c- p>,</c-> <c- f>"color"</c-><c- p>:</c-> <c- u>"red"</c-><c- p>}</c->
-<c- p>{</c-><c- f>"@context"</c-><c- p>:</c-> <c- u>"https://example.org/other-vocab/"</c-><c- p>}</c->
-<c- p>{</c-><c- f>"@type"</c-><c- p>:</c-> <c- u>"OtherType"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"Piotr"</c-><c- p>}</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  RDF dataset obtained by interpreting the second JSON object with @context = "https://schema.org/".
-
-Message 2:
-  RDF dataset obtained by interpreting the fourth JSON object with @context = "https://example.org/other-vocab/".
-</pre>
-   <h4 class="heading settled" data-level="1.2.4" id="data-message-context-is-combined-with-active-context"><span class="secno">1.2.4. </span><span class="content">Data Message With Local <code>@context</code> Is Wrapped With Active Context</span><a class="self-link" href="#data-message-context-is-combined-with-active-context"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-json"><c- p>{</c-><c- f>"@context"</c-><c- p>:</c-> <c- p>{</c-><c- f>"ex"</c-><c- p>:</c-> <c- u>"https://example.org/base/"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"ex:baseName"</c-><c- p>}}</c->
-<c- p>{</c-><c- f>"@context"</c-><c- p>:</c-> <c- p>{</c-><c- f>"label"</c-><c- p>:</c-> <c- u>"ex:label"</c-><c- p>},</c-> <c- f>"@type"</c-><c- p>:</c-> <c- u>"ex:Thing"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"Alice"</c-><c- p>,</c-> <c- f>"label"</c-><c- p>:</c-> <c- u>"A"</c-><c- p>}</c->
-<c- p>{</c-><c- f>"@type"</c-><c- p>:</c-> <c- u>"ex:Thing"</c-><c- p>,</c-> <c- f>"name"</c-><c- p>:</c-> <c- u>"Bob"</c-><c- p>}</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  RDF dataset obtained by processing the effective JSON-LD document:
-  {"@context": {"ex": "https://example.org/base/", "name": "ex:baseName"}, "@graph": {"@context": {"label": "ex:label"}, "@type": "ex:Thing", "name": "Alice", "label": "A"}}
-
-Message 2:
-  RDF dataset obtained by processing the effective JSON-LD document:
-  {"@context": {"ex": "https://example.org/base/", "name": "ex:baseName"}, "@graph": {"@type": "ex:Thing", "name": "Bob"}}
-  The local @context from line 2 does not change the active context C for subsequent messages.
-</pre>
-   <h4 class="heading settled" data-level="1.2.5" id="data-message-without-prior-context-is-allowed"><span class="secno">1.2.5. </span><span class="content">Data Message Without Prior Context Is Allowed</span><a class="self-link" href="#data-message-without-prior-context-is-allowed"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-json"><c- p>{</c-><c- f>"@id"</c-><c- p>:</c-> <c- u>"https://example.org/p1"</c-><c- p>,</c-> <c- f>"@type"</c-><c- p>:</c-> <c- u>"https://example.org/Product"</c-><c- p>}</c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  RDF dataset obtained by interpreting the JSON object as regular JSON-LD, without a stream-level active context.
-</pre>
-   <h3 class="heading settled" data-level="1.3" id="parsing-tests-rdf-xml"><span class="secno">1.3. </span><span class="content">Parsing Tests for RDF/XML</span><a class="self-link" href="#parsing-tests-rdf-xml"></a></h3>
-   <p>These tests apply to parsers of RDF Message Logs in the RDF/XML serialization. In all tests, the <code>rdfm</code> prefix refers to <code>https://w3c-cg.github.io/rsp/spec/messages#</code>.</p>
-   <h4 class="heading settled" data-level="1.3.1" id="rdf-xml-two-messages"><span class="secno">1.3.1. </span><span class="content">Two Messages</span><a class="self-link" href="#rdf-xml-two-messages"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s1"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o1"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s2"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o2"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <h4 class="heading settled" data-level="1.3.2" id="rdf-xml-empty-log"><span class="secno">1.3.2. </span><span class="content">Empty Log</span><a class="self-link" href="#rdf-xml-empty-log"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-><c- f>/></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">No messages.
-</pre>
-   <h4 class="heading settled" data-level="1.3.3" id="rdf-xml-empty-message"><span class="secno">1.3.3. </span><span class="content">Empty Message Between Non-Empty Messages</span><a class="self-link" href="#rdf-xml-empty-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s1"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o1"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF/></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s2"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o2"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  (empty)
-
-Message 3:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <h4 class="heading settled" data-level="1.3.4" id="rdf-xml-blank-nodes-scoped-per-message"><span class="secno">1.3.4. </span><span class="content">Blank Node Identifiers Are Scoped Per Message</span><a class="self-link" href="#rdf-xml-blank-nodes-scoped-per-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:nodeID=</c-><c- s>"b0"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o1"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:nodeID=</c-><c- s>"b0"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o2"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Message 1 contains one quad whose subject is a blank node.
-Message 2 contains one quad whose subject is a blank node.
-The two blank nodes must not be the same RDF term.
-</pre>
-   <p>This test must be performed on one continuous input string or stream, not by splitting the input and creating two independent parser instances.</p>
-   <h4 class="heading settled" data-level="1.3.5" id="rdf-xml-blank-node-reused-within-message"><span class="secno">1.3.5. </span><span class="content">Blank Node Identifier Reused Within One Message</span><a class="self-link" href="#rdf-xml-blank-node-reused-within-message"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:nodeID=</c-><c- s>"b0"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o1"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:nodeID=</c-><c- s>"b0"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o2"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Message 1 contains two quads whose subjects are blank nodes.
-The two blank nodes must be the same RDF term.
-</pre>
-   <h4 class="heading settled" data-level="1.3.6" id="rdf-xml-namespaces-inherited"><span class="secno">1.3.6. </span><span class="content">Namespaces Declared On The Log Element</span><a class="self-link" href="#rdf-xml-namespaces-inherited"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/one/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/two/"</c-><c- f>></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s> &lt;http://example.org/one/p> &lt;http://example.org/o> .
-
-Message 2:
-  &lt;http://example.org/s> &lt;http://example.org/two/p> &lt;http://example.org/o> .
-
-Message 3:
-  &lt;http://example.org/s> &lt;http://example.org/one/p> &lt;http://example.org/o> .
-</pre>
-   <p>The namespace declared on the second <code>&lt;rdf:RDF></code> element applies only to that message.</p>
-   <h4 class="heading settled" data-level="1.3.7" id="rdf-xml-base-inherited"><span class="secno">1.3.7. </span><span class="content">Base IRI Declared On The Log Element</span><a class="self-link" href="#rdf-xml-base-inherited"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-> <c- e>xml:base=</c-><c- s>"http://example.org/one/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF</c-> <c- e>xml:base=</c-><c- s>"http://example.org/two/"</c-><c- f>></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/one/s> &lt;http://example.org/p> &lt;http://example.org/one/o> .
-
-Message 2:
-  &lt;http://example.org/two/s> &lt;http://example.org/p> &lt;http://example.org/two/o> .
-
-Message 3:
-  &lt;http://example.org/one/s> &lt;http://example.org/p> &lt;http://example.org/one/o> .
-</pre>
-   <h4 class="heading settled" data-level="1.3.8" id="rdf-xml-lang-inherited"><span class="secno">1.3.8. </span><span class="content">Language Tag Declared On The Log Element</span><a class="self-link" href="#rdf-xml-lang-inherited"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-> <c- e>xml:lang=</c-><c- s>"en"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p></c->hello<c- f>&lt;/ex:p></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF</c-> <c- e>xml:lang=</c-><c- s>"pl"</c-><c- f>></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p></c->czesc<c- f>&lt;/ex:p></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p></c->bye<c- f>&lt;/ex:p></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s> &lt;http://example.org/p> "hello"@en .
-
-Message 2:
-  &lt;http://example.org/s> &lt;http://example.org/p> "czesc"@pl .
-
-Message 3:
-  &lt;http://example.org/s> &lt;http://example.org/p> "bye"@en .
-</pre>
-   <h4 class="heading settled" data-level="1.3.9" id="rdf-xml-comments-between-messages"><span class="secno">1.3.9. </span><span class="content">Comments And Processing Instructions Between Messages Are Ignored</span><a class="self-link" href="#rdf-xml-comments-between-messages"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- d>&lt;!-- first message --></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s1"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o1"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  <c- cp>&lt;?example-pi some data?></c->
-  <c- d>&lt;!-- second message --></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s2"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o2"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <h4 class="heading settled" data-level="1.3.10" id="rdf-xml-multiline-literal"><span class="secno">1.3.10. </span><span class="content">Multiline Literal</span><a class="self-link" href="#rdf-xml-multiline-literal"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p></c->line one
-line two<c- f>&lt;/ex:p></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s> &lt;http://example.org/p> "line one\nline two" .
-</pre>
-   <h3 class="heading settled" data-level="1.4" id="serialization-tests-turtle-trig-n-triples-n-quads"><span class="secno">1.4. </span><span class="content">Serialization Tests for Turtle, TriG, N-Triples, and N-Quads</span><a class="self-link" href="#serialization-tests-turtle-trig-n-triples-n-quads"></a></h3>
-   <p>Given a sequence of RDF Messages, a serializer should write a document that can be parsed back into the same sequence of messages and quads.</p>
-   <p>Serializers may choose the concrete message delimiter supported by their syntax. These tests should not assert whether <code>@message .</code> or <code>MESSAGE</code> was used.</p>
-   <p>Round-trip input messages:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  empty
-
-Message 3:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <p>Expected result after serializing and parsing the output:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/s1> &lt;http://example.org/p> &lt;http://example.org/o1> .
-
-Message 2:
-  empty
-
-Message 3:
-  &lt;http://example.org/s2> &lt;http://example.org/p> &lt;http://example.org/o2> .
-</pre>
-   <p>Round-trip input messages with named graph quads:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/a> &lt;http://example.org/b> &lt;http://example.org/c> &lt;http://example.org/g> .
-
-Message 2:
-  &lt;http://example.org/d> &lt;http://example.org/e> &lt;http://example.org/f> &lt;http://example.org/g> .
-</pre>
-   <p>Expected result after serializing and parsing the output:</p>
-<pre class="highlight language-text">Message 1:
-  &lt;http://example.org/a> &lt;http://example.org/b> &lt;http://example.org/c> &lt;http://example.org/g> .
-
-Message 2:
-  &lt;http://example.org/d> &lt;http://example.org/e> &lt;http://example.org/f> &lt;http://example.org/g> .
-</pre>
-   <h3 class="heading settled" data-level="1.5" id="error-tests"><span class="secno">1.5. </span><span class="content">Error Tests</span><a class="self-link" href="#error-tests"></a></h3>
-   <h4 class="heading settled" data-level="1.5.1" id="message-delimiter-without-message-support"><span class="secno">1.5.1. </span><span class="content">Message Delimiter Without Message Support</span><a class="self-link" href="#message-delimiter-without-message-support"></a></h4>
-   <p>If a parser is not in RDF Messages mode and encounters a message delimiter, it must reject the document.</p>
-   <p>Input:</p>
-<pre class="highlight language-turtle"><c- g>&lt;http://example.org/s></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o></c-> <c- p>.</c->
-MESSAGE
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
-   <h4 class="heading settled" data-level="1.5.2" id="at-message-without-trailing-dot"><span class="secno">1.5.2. </span><span class="content"><code>@message</code> Without Trailing Dot</span><a class="self-link" href="#at-message-without-trailing-dot"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/s></c-> <c- g>&lt;http://example.org/p></c-> <c- g>&lt;http://example.org/o></c-> <c- p>.</c->
-@message <c- g>&lt;http://example.org/invalid></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
-   <h4 class="heading settled" data-level="1.5.3" id="message-delimiter-inside-an-open-graph-block"><span class="secno">1.5.3. </span><span class="content">Message Delimiter Inside An Open Graph Block</span><a class="self-link" href="#message-delimiter-inside-an-open-graph-block"></a></h4>
-   <p>A message delimiter must not be accepted inside an open graph block. It must be rejected instead of being interpreted as splitting the graph block across two messages.</p>
-   <p>Input:</p>
-<pre class="highlight language-turtle">VERSION <c- s>"1.2-messages"</c->
-<c- g>&lt;http://example.org/g></c-> <c- p>{</c->
-  <c- g>&lt;http://example.org/a></c-> <c- g>&lt;http://example.org/b></c-> <c- g>&lt;http://example.org/c></c-> <c- p>.</c->
-MESSAGE
-  <c- g>&lt;http://example.org/d></c-> <c- g>&lt;http://example.org/e></c-> <c- g>&lt;http://example.org/f></c-> <c- p>.</c->
-<c- p>}</c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
-   <h4 class="heading settled" data-level="1.5.4" id="rdf-xml-wrong-root-element"><span class="secno">1.5.4. </span><span class="content">RDF/XML Root Element Is Not <code>rdfm:MessageLog</code></span><a class="self-link" href="#rdf-xml-wrong-root-element"></a></h4>
-   <p>If a parser is reading an RDF/XML RDF Message Log, it must reject a document whose root element is not <code>&lt;rdfm:MessageLog></code>.</p>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdf:RDF</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-    <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o"</c-><c- f>/></c->
-  <c- f>&lt;/rdf:Description></c->
-<c- f>&lt;/rdf:RDF></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
-   <h4 class="heading settled" data-level="1.5.5" id="rdf-xml-node-element-in-log"><span class="secno">1.5.5. </span><span class="content">RDF/XML Node Element Directly Inside <code>rdfm:MessageLog</code></span><a class="self-link" href="#rdf-xml-node-element-in-log"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-    <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o"</c-><c- f>/></c->
-  <c- f>&lt;/rdf:Description></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
-   <h4 class="heading settled" data-level="1.5.6" id="rdf-xml-text-between-messages"><span class="secno">1.5.6. </span><span class="content">RDF/XML Text Between Messages</span><a class="self-link" href="#rdf-xml-text-between-messages"></a></h4>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s1"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o1"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-  some text
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s2"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o2"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
-   <h4 class="heading settled" data-level="1.5.7" id="rdf-xml-log-without-message-support"><span class="secno">1.5.7. </span><span class="content">RDF/XML Log Read By A Parser Without Message Support</span><a class="self-link" href="#rdf-xml-log-without-message-support"></a></h4>
-   <p>If a parser is not in RDF Messages mode and reads an RDF/XML RDF Message Log as a plain RDF/XML document, it must reject the document, because <code>rdf:RDF</code> is not allowed as a property element name.</p>
-   <p>Input:</p>
-<pre class="highlight language-xml"><c- cp>&lt;?xml version="1.0" encoding="utf-8"?></c->
-<c- f>&lt;rdfm:MessageLog</c-> <c- e>xmlns:rdf=</c-><c- s>"http://www.w3.org/1999/02/22-rdf-syntax-ns#"</c-> <c- e>xmlns:rdfm=</c-><c- s>"https://w3c-cg.github.io/rsp/spec/messages#"</c-> <c- e>xmlns:ex=</c-><c- s>"http://example.org/"</c-><c- f>></c->
-  <c- f>&lt;rdf:RDF></c->
-    <c- f>&lt;rdf:Description</c-> <c- e>rdf:about=</c-><c- s>"http://example.org/s"</c-><c- f>></c->
-      <c- f>&lt;ex:p</c-> <c- e>rdf:resource=</c-><c- s>"http://example.org/o"</c-><c- f>/></c->
-    <c- f>&lt;/rdf:Description></c->
-  <c- f>&lt;/rdf:RDF></c->
-<c- f>&lt;/rdfm:MessageLog></c->
-</pre>
-   <p>Expected result:</p>
-<pre class="highlight language-text">Parse error.
-</pre>
+   <p>Serializers should produce RDF Message Logs that round-trip to the same message sequence and the same quads per message.</p>
+   <h2 class="heading settled" data-level="2" id="test-suites"><span class="secno">2. </span><span class="content">Test suites per serialization</span><a class="self-link" href="#test-suites"></a></h2>
+   <p>The tests themselves are maintained next to the specification of each <a href="messages#rdf-message-log">RDF Message Log</a> serialization:</p>
+   <table class="simple">
+    <thead>
+     <tr>
+      <th>Serialization
+      <th>Specification
+      <th>Tests
+    <tbody>
+     <tr>
+      <td>N-Triples, N-Quads, Turtle, TriG
+      <td><a href="serializations/turtle">Specification</a>
+      <td><a href="serializations/turtle-tests">Tests</a>
+     <tr>
+      <td>NDJSON-LD
+      <td><a href="serializations/ndjson-ld">Specification</a>
+      <td><a href="serializations/ndjson-ld-tests">Tests</a>
+     <tr>
+      <td>YAML-LD
+      <td><a href="serializations/yaml-ld">Specification</a>
+      <td>No tests yet
+     <tr>
+      <td>RDF/XML
+      <td><a href="serializations/rdf-xml">Specification</a>
+      <td><a href="serializations/rdf-xml-tests">Tests</a>
+   </table>
+   <p class="issue" id="issue-ebc4f0ad"><a class="self-link" href="#issue-ebc4f0ad"></a> Add tests for the YAML-LD serialization.</p>
   </main>
   <div data-fill-with="conformance">
    <h2 class="heading no-num no-ref settled" id="conformance"><span class="content">
@@ -2909,3 +2155,7 @@ MESSAGE
    <dt id="biblio-rfc2119">[RFC2119]
    <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
   </dl>
+  <h2 class="heading no-num no-ref settled" id="issues-index"><span class="content">Issues Index</span><a class="self-link" href="#issues-index"></a></h2>
+  <div style="counter-reset:issue">
+   <div class="issue"> Add tests for the YAML-LD serialization. <a class="issue-return" href="#issue-ebc4f0ad" title="Jump to section">↵</a></div>
+  </div>
