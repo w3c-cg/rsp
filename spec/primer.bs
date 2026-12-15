@@ -284,7 +284,7 @@ The RDF Messages specifications deliberately say little about what a message mea
 
 A consumer, such as an RSP-QL engine, may for example need a timestamp for each [=RDF Message=] to assign it to a window. Which timestamp to use, where to find it in a message, its syntax, and its semantics are defined by the profile. For example, [Linked Data Event Streams](https://w3id.org/ldes/specification) lets a producer indicate the timestamp property using `ldes:timestampPath`.
 
-A profile can build on the [serializations](#serializations) of [=RDF Message Logs=], so that its streams can be archived, shared, and replayed with existing RDF tooling. A profile is however not bound to them. It may introduce its own serialization for its messages, as RDF Time Series Sources does for large volumes of data points (see [[#rdf-tss]]). It may also rely on push-based mechanisms, such as a message broker or a WebSocket connection (see [[#stream-discovery-examples]]), that deliver one message at a time and never need a serialization of the log as a whole.
+A profile can build on the [serializations](#serializations) of [=RDF Message Logs=], so that its streams can be archived, shared, and replayed with existing RDF tooling. A profile is however not bound to them. It may introduce its own serialization for its messages, as RDF Time Series Sources does for large volumes of data points (see [[#rdf-tss]] and [external data files](https://w3id.org/tss/specification#data-files) in RDF-TSS). It may also rely on push-based mechanisms, such as a message broker or a WebSocket connection (see [[#stream-discovery-examples]]), that deliver one message at a time and never need a serialization of the log as a whole.
 
 ## Known RDF Message Stream Profiles ## {#known-profiles}
 
@@ -298,9 +298,9 @@ Note: LDES 2.0 is currently being prepared, and will be published at the same ad
 
 ### RDF Time Series Sources (RDF-TSS) ### {#rdf-tss}
 
-[RDF Time Series Sources](https://w3id.org/tss) (RDF-TSS) is an [=RDF Message Stream Profile=] for time series data. A stream that follows it carries messages that describe a time series source, messages with new rows of data points, and a message that marks the end of the series. RDF-TSS defines how to interpret the data points and their timestamps within these messages.
+[RDF Time Series Sources](https://w3id.org/tss/specification) (RDF-TSS) is an [=RDF Message Stream Profile=] for time series data, developed in this Community Group. Its terms are in the [`tss:` vocabulary](https://w3id.org/tss#). A stream that follows it carries messages that describe a time series source, messages with new rows of data points, and a message that marks the end of the series. RDF-TSS defines how to interpret the data points and their timestamps within these messages.
 
-Next to carrying data points in RDF, RDF-TSS has its own specialized serializations for large volumes of data points, reusing existing tabular formats: [Apache Arrow](https://arrow.apache.org/), [Apache Parquet](https://parquet.apache.org/), and CSV. The RDF Messages then describe the time series and point to these data files.
+Next to carrying data points in RDF, RDF-TSS has its own specialized serializations for large volumes of data points, reusing existing tabular formats: [Apache Arrow](https://arrow.apache.org/), [Apache Parquet](https://parquet.apache.org/), and CSV. The RDF Messages then describe the time series and point to these data files. A growing source can be followed by fetching only its new rows with HTTP Range requests ([following a growing source](https://w3id.org/tss/specification#following)), and each source can be expanded into an [=RDF Message Stream=] of row messages ([the RDF-TSS message stream profile](https://w3id.org/tss/specification#message-profile)).
 
 Issue: Other RDF Message Stream Profiles can be listed here. Please [open an issue](https://github.com/w3c-cg/rsp/issues/new) to propose one.
 

@@ -33,6 +33,8 @@ The RDF Messages specifications consist of the following documents:
     * [RDF Message Logs in NDJSON-LD](serializations/ndjson-ld)
     * [RDF Message Logs in YAML-LD](serializations/yaml-ld)
     * [RDF Message Logs in RDF/XML](serializations/rdf-xml)
+ * [=RDF Message Stream Profiles=] developed in this Community Group:
+    * [RDF Time Series Sources](https://w3id.org/tss/specification)
  * [RDF Messages Tests](messages-tests) – general requirements for interoperability tests, and links to the test suites for each serialization.
 
 # RDF Messages # {#rdf-messages}
@@ -223,7 +225,7 @@ An [=RDF Message Stream Profile=] can use the serializations of [=RDF Message Lo
 
 Note: A consumer, such as an RSP-QL engine, may need a timestamp for each [=RDF Message=], for example to assign it to a window. Which timestamp to use, where to find it in a message, its syntax, and its semantics are defined by an [=RDF Message Stream Profile=].
 
-Known [=RDF Message Stream Profiles=], such as [Linked Data Event Streams](https://w3id.org/ldes/specification) and [RDF Time Series Sources](https://w3id.org/tss), are listed in the [primer](primer#known-profiles).
+Known [=RDF Message Stream Profiles=], such as [Linked Data Event Streams](https://w3id.org/ldes/specification) and [RDF Time Series Sources](https://w3id.org/tss/specification), are listed in the [primer](primer#known-profiles).
 
 <style>
 table { border-collapse: collapse }

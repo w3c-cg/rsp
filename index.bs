@@ -16,4 +16,6 @@ Abstract: List of specifications developed by the W3C RSP Community Group.
     - [NDJSON-LD](https://w3c-cg.github.io/rsp/spec/serializations/ndjson-ld) ([tests](https://w3c-cg.github.io/rsp/spec/serializations/ndjson-ld-tests))
     - [YAML-LD](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
     - [RDF/XML](https://w3c-cg.github.io/rsp/spec/serializations/rdf-xml) ([tests](https://w3c-cg.github.io/rsp/spec/serializations/rdf-xml-tests))
+- RDF Message Stream Profiles:
+    - [RDF Time Series Sources](https://w3id.org/tss/specification) – connects RDF knowledge graphs to time series kept in RDF, JSON, CSV, Parquet, or Arrow ([vocabulary](https://w3id.org/tss#)).
 - [RDF Messages Tests](https://w3c-cg.github.io/rsp/spec/messages-tests) – general requirements for interoperability tests, with links to the test suites per serialization.

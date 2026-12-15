@@ -26,6 +26,8 @@ Currently, this repository contains the following specifications:
     - NDJSON-LD – [source code](spec/serializations/ndjson-ld.bs), [tests](spec/serializations/ndjson-ld-tests.bs), [published version](https://w3c-cg.github.io/rsp/spec/serializations/ndjson-ld)
     - YAML-LD – [source code](spec/serializations/yaml-ld.bs), [published version](https://w3c-cg.github.io/rsp/spec/serializations/yaml-ld)
     - RDF/XML – [source code](spec/serializations/rdf-xml.bs), [tests](spec/serializations/rdf-xml-tests.bs), [published version](https://w3c-cg.github.io/rsp/spec/serializations/rdf-xml)
+- RDF Message Stream Profiles, in [spec/profiles/](spec/profiles/):
+    - RDF Time Series Sources – [source code](spec/profiles/tss.bs), [vocabulary](spec/profiles/tss.ttl), [published version](https://w3id.org/tss/specification)
 - RDF Messages Tests – [source code](spec/messages-tests.bs), [published version](https://w3c-cg.github.io/rsp/spec/messages-tests)
     - General requirements for interoperability tests of parsers and serializers that support RDF Message Logs, with links to the test suites per serialization.
 
@@ -39,7 +41,7 @@ We use [bikeshed](https://speced.github.io/bikeshed/) with [pipx](https://pipx.p
 pipx run --spec 'bikeshed==7.*' bikeshed spec spec/<spec-name>.bs
 ```
 
-Specs in subfolders are built the same way, e.g. `spec/serializations/turtle.bs`.
+Specs in subfolders are built the same way, e.g. `spec/serializations/turtle.bs` or `spec/profiles/tss.bs`.
 
 You can also start bikeshed in watch mode to automatically rebuild the specs on changes, and have it serve the specs on a local web server:
 
